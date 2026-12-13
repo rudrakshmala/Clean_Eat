@@ -8,70 +8,46 @@ import NutritionCalculator from './components/NutritionCalculator';
 import SavedRecipesModal from './components/SavedRecipesModal';
 import SettingsModal from './components/SettingsModal';
 import UserProfileWizard from './components/UserProfileWizard';
+import ErrorBoundary from './components/ErrorBoundary';
+import { safeGetStorage, safeSetStorage } from './domain/storage';
+import { DIET_LABELS } from './domain/diet';
 import { INITIAL_RECIPES, DEFAULT_WEEKLY_PLAN_PURE_VEG } from './data/defaultData';
 import { ChefHat, CheckCircle2, AlertTriangle, Info, Calendar, Sparkles, UserCheck } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('planner');
 
-  // User Profile State (Persistent, Default Pure Vegetarian!)
-  const [userProfile, setUserProfile] = useState(() => {
-    const saved = localStorage.getItem('nutrigenie_user_profile');
-    if (saved) {
-      try { return JSON.parse(saved); } catch (e) { /* fallback */ }
-    }
-    return {
-      name: "Rahul",
-      gender: "male",
-      age: 22,
-      weightKg: 74,
-      targetWeightKg: 68,
-      heightCm: 174,
-      activity: 1.4,
-      goal: "fat-loss",
-      dietStyle: "pure-veg", // 100% Pure Vegetarian Default!
-      dislikes: "",
-      calculated: {
-        bmr: 1680,
-        tdee: 2352,
-        targetCalories: 1850,
-        proteinG: 135,
-        carbG: 200,
-        fatG: 50
-      }
-    };
-  });
+  // User Profile State (Persistent, requires onboarding for new users)
+  const [userProfile, setUserProfile] = useState(() =>
+    safeGetStorage('nutrigenie_user_profile', null, undefined, (d) => d && typeof d === 'object' && typeof d.dietStyle === 'string')
+  );
 
-  const [isProfileWizardOpen, setIsProfileWizardOpen] = useState(false);
+  const [isProfileWizardOpen, setIsProfileWizardOpen] = useState(() => !userProfile);
 
   // Persistent Recipe & Planner State
-  const [savedRecipes, setSavedRecipes] = useState(() => {
-    const saved = localStorage.getItem('nutrigenie_saved_recipes');
-    return saved ? JSON.parse(saved) : INITIAL_RECIPES;
-  });
+  const [savedRecipes, setSavedRecipes] = useState(() =>
+    safeGetStorage('nutrigenie_saved_recipes', INITIAL_RECIPES, undefined, Array.isArray)
+  );
 
-  const [weeklyPlan, setWeeklyPlan] = useState(() => {
-    const saved = localStorage.getItem('nutrigenie_weekly_plan');
-    return saved ? JSON.parse(saved) : DEFAULT_WEEKLY_PLAN_PURE_VEG;
-  });
+  const [weeklyPlan, setWeeklyPlan] = useState(() =>
+    safeGetStorage('nutrigenie_weekly_plan', DEFAULT_WEEKLY_PLAN_PURE_VEG, undefined, (d) => d && typeof d === 'object')
+  );
 
-  const [groceryItems, setGroceryItems] = useState(() => {
-    const saved = localStorage.getItem('nutrigenie_grocery_items');
-    return saved ? JSON.parse(saved) : [
-      { id: 'g-1', name: 'Fresh Low-Fat Paneer', amount: '500g', category: 'Dairy', completed: false },
-      { id: 'g-2', name: 'Whole Wheat Atta (Aashirvaad Chakki)', amount: '5 kg', category: 'Pantry', completed: false },
-      { id: 'g-3', name: 'Yellow Moong Dal (Split)', amount: '1 kg', category: 'Pantry', completed: false },
-      { id: 'g-4', name: 'Fresh Onions & Tomatoes', amount: '2 kg each', category: 'Produce', completed: true },
-      { id: 'g-5', name: 'Fresh Green Spinach (Palak)', amount: '2 bunches', category: 'Produce', completed: false },
-      { id: 'g-6', name: 'Fresh Dahi / Curd', amount: '1 tub (400g)', category: 'Dairy', completed: false },
-      { id: 'g-7', name: 'Soya Chunks (Nutrela)', amount: '1 box (200g)', category: 'Pantry', completed: false }
-    ];
-  });
+  const [groceryItems, setGroceryItems] = useState(() =>
+    safeGetStorage('nutrigenie_grocery_items', [
+      { id: 'g-1', name: 'Fresh Low-Fat Paneer', amount: '500g', category: 'Dairy', completed: false, dietTags: ['pure-veg', 'dairy'], allergens: ['dairy'] },
+      { id: 'g-2', name: 'Whole Wheat Atta (Chakki)', amount: '5 kg', category: 'Pantry', completed: false, dietTags: ['vegan'], allergens: ['gluten'] },
+      { id: 'g-3', name: 'Yellow Moong Dal (Split)', amount: '1 kg', category: 'Pantry', completed: false, dietTags: ['vegan'], allergens: [] },
+      { id: 'g-4', name: 'Fresh Onions & Tomatoes', amount: '2 kg each', category: 'Produce', completed: true, dietTags: ['vegan'], allergens: [] },
+      { id: 'g-5', name: 'Fresh Green Spinach (Palak)', amount: '2 bunches', category: 'Produce', completed: false, dietTags: ['vegan'], allergens: [] },
+      { id: 'g-6', name: 'Fresh Dahi / Curd', amount: '1 tub (400g)', category: 'Dairy', completed: false, dietTags: ['pure-veg', 'dairy'], allergens: ['dairy'] },
+      { id: 'g-7', name: 'Soya Chunks', amount: '1 box (200g)', category: 'Pantry', completed: false, dietTags: ['vegan'], allergens: ['soy'] }
+    ], undefined, Array.isArray)
+  );
 
-  const [targetDailyCalories, setTargetDailyCalories] = useState(() => {
-    const saved = localStorage.getItem('nutrigenie_target_calories');
-    return saved ? Number(saved) : (userProfile?.calculated?.targetCalories || 1850);
-  });
+  const [targetDailyCalories, setTargetDailyCalories] = useState(() =>
+    safeGetStorage('nutrigenie_target_calories', userProfile?.calculated?.targetCalories || 1800, undefined, (d) => typeof d === 'number' && Number.isFinite(d))
+  );
 
   // Modal States
   const [isSavedModalOpen, setIsSavedModalOpen] = useState(false);
@@ -84,23 +60,25 @@ export default function App() {
   const [toasts, setToasts] = useState([]);
 
   useEffect(() => {
-    localStorage.setItem('nutrigenie_user_profile', JSON.stringify(userProfile));
+    if (userProfile) {
+      safeSetStorage('nutrigenie_user_profile', userProfile);
+    }
   }, [userProfile]);
 
   useEffect(() => {
-    localStorage.setItem('nutrigenie_saved_recipes', JSON.stringify(savedRecipes));
+    safeSetStorage('nutrigenie_saved_recipes', savedRecipes);
   }, [savedRecipes]);
 
   useEffect(() => {
-    localStorage.setItem('nutrigenie_weekly_plan', JSON.stringify(weeklyPlan));
+    safeSetStorage('nutrigenie_weekly_plan', weeklyPlan);
   }, [weeklyPlan]);
 
   useEffect(() => {
-    localStorage.setItem('nutrigenie_grocery_items', JSON.stringify(groceryItems));
+    safeSetStorage('nutrigenie_grocery_items', groceryItems);
   }, [groceryItems]);
 
   useEffect(() => {
-    localStorage.setItem('nutrigenie_target_calories', String(targetDailyCalories));
+    safeSetStorage('nutrigenie_target_calories', targetDailyCalories);
   }, [targetDailyCalories]);
 
   const showToast = (message, type = 'info') => {
@@ -117,7 +95,7 @@ export default function App() {
     if (newProfile.calculated?.targetCalories) {
       setTargetDailyCalories(newProfile.calculated.targetCalories);
     }
-    const dietText = newProfile.dietStyle === "pure-veg" ? "🌱 100% Pure Vegetarian" : newProfile.dietStyle;
+    const dietText = DIET_LABELS[newProfile.dietStyle] || newProfile.dietStyle;
     showToast(`Profile calibrated for ${newProfile.name} (${dietText})!`, "success");
   };
 
@@ -209,6 +187,7 @@ export default function App() {
   };
 
   return (
+    <ErrorBoundary>
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
       {/* Toast Notification Layer */}
       <div className="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none">
@@ -376,19 +355,20 @@ export default function App() {
         </div>
       )}
 
-      {/* Academic Project Footer */}
+      {/* Footer */}
       <footer className="mt-16 bg-white border-t border-slate-200 py-8 px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500 space-y-2">
         <div className="flex items-center justify-center gap-2">
           <ChefHat className="w-4 h-4 text-emerald-600" />
-          <span className="font-extrabold text-slate-800 text-sm">NutriGenie AI — Academic Minor Project</span>
+          <span className="font-extrabold text-slate-800 text-sm">Clean Eat (NutriGenie AI)</span>
         </div>
         <p>
-          AI-Powered Recipe & Personalized Meal Planner Assistant • Features: Strict Vegetarian vs Non-Vegetarian Enforcement, Weight Calibration, Indian Home Food (Ghar ka Khana), 7-Day Scheduler, Voice Chef Assistant, and Smart Grocery Management.
+          Personalized Indian Meal &amp; Nutrition Planner for Gym Members and Sports Users.
         </p>
-        <p className="text-[11px] text-slate-400">
-          Ready for presentation & viva defense. Dual offline & live LLM architecture.
+        <p className="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 inline-block px-3 py-1 rounded-full">
+          General guidance, not medical advice. Consult a doctor or registered dietitian for medical conditions.
         </p>
       </footer>
     </div>
+    </ErrorBoundary>
   );
 }

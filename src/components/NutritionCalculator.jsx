@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Calculator, Flame, Activity, Dumbbell, ArrowRight, CheckCircle2, RefreshCw } from 'lucide-react';
+import { Calculator, Flame, Activity, Dumbbell, ArrowRight, CheckCircle2, RefreshCw, AlertTriangle } from 'lucide-react';
+import { calculateNutritionPlan } from '../domain/nutrition';
 
 export default function NutritionCalculator({ targetDailyCalories, setTargetDailyCalories, onShowToast }) {
   const [unit, setUnit] = useState("metric"); // "metric" or "imperial"
@@ -15,53 +16,27 @@ export default function NutritionCalculator({ targetDailyCalories, setTargetDail
   const [heightFt, setHeightFt] = useState(5);
   const [heightIn, setHeightIn] = useState(9);
 
-  // Mifflin-St Jeor Calculation
-  const calculateMacros = () => {
-    let effectiveWeight = unit === "metric" ? weightKg : weightLbs * 0.453592;
-    let effectiveHeight = unit === "metric" ? heightCm : (heightFt * 12 + heightIn) * 2.54;
+  const effectiveWeight = unit === "metric" ? weightKg : Number(weightLbs) * 0.453592;
+  const effectiveHeight = unit === "metric" ? heightCm : (Number(heightFt) * 12 + Number(heightIn)) * 2.54;
+  const plan = calculateNutritionPlan({
+    gender,
+    age,
+    weightKg: effectiveWeight,
+    targetWeightKg: effectiveWeight,
+    heightCm: effectiveHeight,
+    activity,
+    goal,
+  });
 
-    // BMR
-    let bmr = (10 * effectiveWeight) + (6.25 * effectiveHeight) - (5 * age);
-    if (gender === "male") {
-      bmr += 5;
-    } else {
-      bmr -= 161;
-    }
-
-    // TDEE
-    let tdee = Math.round(bmr * activity);
-
-    // Goal adjustments
-    let targetCals = tdee;
-    if (goal === "fat-loss") targetCals = Math.round(tdee - 450);
-    if (goal === "muscle-gain") targetCals = Math.round(tdee + 350);
-
-    // Macro splits
-    // Protein: ~2g per kg bodyweight
-    const proteinG = Math.round(effectiveWeight * 2.0);
-    const proteinCals = proteinG * 4;
-
-    // Fat: ~25% of total calories
-    const fatCals = Math.round(targetCals * 0.25);
-    const fatG = Math.round(fatCals / 9);
-
-    // Remaining cals go to Carbs
-    const carbCals = Math.max(0, targetCals - proteinCals - fatCals);
-    const carbG = Math.round(carbCals / 4);
-
-    return {
-      bmr: Math.round(bmr),
-      tdee,
-      targetCals,
-      proteinG,
-      carbG,
-      fatG
-    };
-  };
-
-  const results = calculateMacros();
+  const results = plan.valid
+    ? { bmr: plan.bmr, tdee: plan.tdee, targetCals: plan.targetCalories, proteinG: plan.proteinG, carbG: plan.carbG, fatG: plan.fatG }
+    : { bmr: 0, tdee: 0, targetCals: 0, proteinG: 0, carbG: 0, fatG: 0 };
 
   const handleApplyToPlanner = () => {
+    if (!plan.valid) {
+      onShowToast(plan.errors[0] || "Please fix invalid inputs first.", "error");
+      return;
+    }
     setTargetDailyCalories(results.targetCals);
     onShowToast(`Updated 7-Day Meal Planner target to ${results.targetCals} kcal!`, "success");
   };
@@ -79,7 +54,7 @@ export default function NutritionCalculator({ targetDailyCalories, setTargetDail
           </h1>
         </div>
         <p className="text-slate-500 text-sm max-w-2xl">
-          Powered by the clinically validated <strong>Mifflin-St Jeor formula</strong>. Calculates your precise basal metabolic rate, total daily energy expenditure, and ideal macronutrient breakdown for fat loss or muscle hypertrophy.
+          Uses the <strong>Mifflin-St Jeor formula</strong> to estimate your basal metabolic rate, total daily energy expenditure, and macronutrient breakdown. General guidance, not medical advice.
         </p>
       </div>
 

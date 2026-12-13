@@ -1,12 +1,10 @@
-// AI Service with Dual Engine:
-// 1. Built-in Offline Neural/Rule Generative AI (100% reliable, zero token cost, instant, works anywhere for school/teacher demos)
-// 2. Optional Live Gemini API mode (if teacher or user wants real-time cloud LLM)
+import { DIET_TYPES, normalizeDiet, screenHealthRisks } from '../domain/diet.js';
 
 export const AI_CONFIG = {
-  getApiKey: () => localStorage.getItem('nutrigenie_api_key') || '',
-  setApiKey: (key) => localStorage.setItem('nutrigenie_api_key', key),
-  getUseRealAPI: () => localStorage.getItem('nutrigenie_use_real_api') === 'true',
-  setUseRealAPI: (val) => localStorage.setItem('nutrigenie_use_real_api', val ? 'true' : 'false')
+  getApiKey: () => '',
+  setApiKey: () => {},
+  getUseRealAPI: () => false,
+  setUseRealAPI: () => {}
 };
 
 export async function generateRecipeWithAI({
@@ -18,44 +16,44 @@ export async function generateRecipeWithAI({
   targetCalories = 420,
   userProfile = null
 }) {
-  const useRealAPI = AI_CONFIG.getUseRealAPI();
-  const apiKey = AI_CONFIG.getApiKey();
-
-  if (useRealAPI && apiKey) {
-    try {
-      return await generateWithGeminiAPI({ pantryIngredients, dietary, mealType, cuisine, maxTime, targetCalories, apiKey, userProfile });
-    } catch (err) {
-      console.warn("Live API call failed, seamlessly falling back to Built-in AI Engine:", err);
-    }
-  }
-
-  // Built-in Intelligent Generative Engine with simulated realistic reasoning delay (600ms)
-  await new Promise(r => setTimeout(r, 600));
-
+  await new Promise(r => setTimeout(r, 300));
   return generateRecipeLocally({ pantryIngredients, dietary, mealType, cuisine, maxTime, targetCalories, userProfile });
 }
 
 function generateRecipeLocally({ pantryIngredients, dietary, mealType, cuisine, maxTime, targetCalories, userProfile }) {
-  // Determine if this must be 100% strictly Pure Vegetarian
-  const isPureVeg = dietary === "pure-veg" || 
-                    dietary === "vegan" || 
-                    dietary.includes("veg") ||
-                    userProfile?.dietStyle === "pure-veg" || 
-                    userProfile?.dietStyle === "vegan";
+  const effectiveDiet = normalizeDiet(userProfile?.dietStyle || dietary);
+  const isVegan = effectiveDiet === DIET_TYPES.VEGAN;
+  const isPureVeg = effectiveDiet === DIET_TYPES.PURE_VEG;
+  const isEggetarian = effectiveDiet === DIET_TYPES.EGGETARIAN;
 
-  // Sanitize ingredients: If Pure Vegetarian, eliminate any accidental non-veg items!
-  let safeIngredients = [...pantryIngredients];
-  if (isPureVeg) {
-    const nonVegWords = ["chicken", "egg", "eggs", "salmon", "fish", "meat", "mutton", "beef", "pork", "shrimp", "tuna", "turkey"];
-    safeIngredients = safeIngredients.filter(ing => 
-      !nonVegWords.some(w => ing.toLowerCase().includes(w))
-    );
-  }
+  const nonVegWords = ["chicken", "salmon", "fish", "meat", "mutton", "beef", "pork", "shrimp", "tuna", "turkey"];
+  const eggWords = ["egg", "eggs"];
+  const dairyWords = ["paneer", "milk", "curd", "dahi", "ghee", "butter", "cheese", "whey", "honey"];
+
+  let safeIngredients = [...pantryIngredients].filter(ing => {
+    const lower = ing.toLowerCase();
+    if (isVegan && (nonVegWords.some(w => lower.includes(w)) || eggWords.some(w => lower.includes(w)) || dairyWords.some(w => lower.includes(w)))) {
+      return false;
+    }
+    if (isPureVeg && (nonVegWords.some(w => lower.includes(w)) || eggWords.some(w => lower.includes(w)))) {
+      return false;
+    }
+    if (isEggetarian && nonVegWords.some(w => lower.includes(w))) {
+      return false;
+    }
+    return true;
+  });
 
   if (safeIngredients.length === 0) {
-    safeIngredients = isPureVeg 
-      ? ["Fresh Paneer", "Green Spinach (Palak)", "Onions", "Tomatoes"]
-      : ["Chicken Breast", "Garlic", "Spinach", "Tomatoes"];
+    if (isVegan) {
+      safeIngredients = ["Yellow Moong Dal", "Green Spinach (Palak)", "Onions", "Tomatoes"];
+    } else if (isPureVeg) {
+      safeIngredients = ["Fresh Paneer", "Green Spinach (Palak)", "Onions", "Tomatoes"];
+    } else if (isEggetarian) {
+      safeIngredients = ["Whole Eggs", "Green Spinach (Palak)", "Onions", "Tomatoes"];
+    } else {
+      safeIngredients = ["Chicken Breast", "Garlic", "Spinach", "Tomatoes"];
+    }
   }
 
   const primaryItem = safeIngredients[0] || (isPureVeg ? "Fresh Paneer" : "Chicken Breast");
@@ -187,20 +185,14 @@ function getFoodImageForIngredient(name) {
   return "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80";
 }
 
-// Master Knowledge Base for Conversational Chef AI (Eliminates Hallucinations & Fumbling)
 export async function askChefAI(question, history = [], userProfile = null) {
-  const useRealAPI = AI_CONFIG.getUseRealAPI();
-  const apiKey = AI_CONFIG.getApiKey();
-
-  if (useRealAPI && apiKey) {
-    try {
-      return await askGeminiChat(question, history, apiKey, userProfile);
-    } catch (err) {
-      console.warn("Live chat API failed, falling back to local culinary knowledge base:", err);
-    }
+  await new Promise(r => setTimeout(r, 250));
+  const query = (question || '').toLowerCase();
+  const medicalKeywords = ['diabetes', 'diabetic', 'kidney', 'renal', 'heart', 'blood pressure', 'hypertension', 'pregnant', 'pregnancy', 'breastfeeding', 'eating disorder', 'anorexia', 'bulimia', 'insulin', 'medication', 'disease', 'thyroid', 'pcos'];
+  const screening = screenHealthRisks(userProfile || {});
+  if (screening.blocked || medicalKeywords.some(k => query.includes(k))) {
+    return "I can only provide general nutrition and cooking guidance, not medical advice. Because your question or profile involves a health condition or age under 18, please consult a doctor or registered dietitian for personalized guidance.";
   }
-
-  await new Promise(r => setTimeout(r, 450));
   return getDetailedChefAnswer(question, userProfile);
 }
 

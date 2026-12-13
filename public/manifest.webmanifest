@@ -1,0 +1,16 @@
+{
+  "name": "Clean Eat — NutriGenie AI",
+  "short_name": "Clean Eat",
+  "description": "Personalized Indian diet and meal planner for gym members and sports users.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
