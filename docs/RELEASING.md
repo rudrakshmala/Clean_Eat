@@ -5,7 +5,7 @@
 > **WARNING:** Never lose your keystore file or passwords. If you lose them, existing users **cannot** install APK updates over their current app—they would have to uninstall and lose local data. Back up `clean-eat-release.keystore` and its passwords in a password manager / encrypted drive.
 
 ```powershell
-keytool -genkeypair -v -keystore clean-eat-release.keystore -alias cleaneat -keyalg RSA -keysize 2048 -validity 10000
+keytool -genkeypair -v -keystore clean-eat-release.keystore -alias gymapp -keyalg RSA -keysize 2048 -validity 10000
 ```
 
 Encode it to Base64 for GitHub Secrets:
@@ -18,15 +18,15 @@ Encode it to Base64 for GitHub Secrets:
 In GitHub: **Settings → Secrets and variables → Actions → New repository secret**:
 - `KEYSTORE_BASE64`: Paste from clipboard
 - `KEYSTORE_PASSWORD`: Your keystore password
-- `KEY_ALIAS`: `cleaneat`
+- `KEY_ALIAS`: `gymapp`
 - `KEY_PASSWORD`: Your key password
 
 Also enable **GitHub Pages** (**Settings → Pages → Source: Deploy from a branch → `gh-pages` / `(root)`**).
 
 ## 3. Push an OTA Web Update (React / CSS / Assets)
 
-- Pushing to `main` automatically builds `dist/` and deploys to the `production` OTA channel on GitHub Pages.
-- To test on one phone first, run **Actions → OTA Web Bundle Update (Self-Hosted) → Run workflow** and choose **`beta`**.
+- Pushing to `main` automatically builds `dist/` and deploys to the `beta` OTA channel on GitHub Pages.
+- To deploy to `production`, push a version tag (`git tag v1.0.X && git push origin v1.0.X`) or run **Actions → OTA Web Bundle Update (Self-Hosted) → Run workflow** and choose **`production`**.
 
 ### Rolling Back a Bad OTA Update
 1. Revert the bad commit on `main` (`git revert HEAD && git push`) — CI will publish the previous working bundle.
@@ -35,14 +35,15 @@ Also enable **GitHub Pages** (**Settings → Pages → Source: Deploy from a bra
 ## 4. Make a Full APK Release (Native / Permission / Icon Changes)
 
 ```powershell
-git tag v1.0.1
-git push origin v1.0.1
+git tag v1.0.X && git push origin v1.0.X
 ```
+
+> **NOTE:** Phones with an APK built **before** the updater (`@capgo/capacitor-updater` + `ApkUpdater`) was added will not receive OTA or in-app APK updates automatically — they need **one manual reinstall** of a new signed APK.
 
 GitHub Actions will:
 1. Build and sign `app-release.apk` with an incremented `versionCode`.
-2. Attach `app-release.apk` to the GitHub Release.
-3. Publish `apk/version.json` (with SHA-256) to GitHub Pages so existing phones prompt to update.
+2. Attach `app-release.apk` to the GitHub Release (on tag pushes).
+3. Publish `apk/version.json` (with SHA-256) to GitHub Pages (on tag pushes and manual `workflow_dispatch` runs) so existing phones prompt to update.
 
 ## 5. Manual Test Checklist
 

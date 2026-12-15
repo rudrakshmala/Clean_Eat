@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    tags:
+      - '*'
   workflow_dispatch:
     inputs:
       channel:
@@ -14,6 +16,10 @@ on:
         options:
           - beta
           - production
+
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
 
 jobs:
   ota:
@@ -34,7 +40,13 @@ jobs:
 
       - name: Package OTA Bundle & Manifest
         run: |
-          CHANNEL="${{ github.event.inputs.channel || 'production' }}"
+          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            CHANNEL="production"
+          elif [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            CHANNEL="${{ github.event.inputs.channel }}"
+          else
+            CHANNEL="beta"
+          fi
           VERSION="1.0.${{ github.run_number }}"
           mkdir -p ota-dist/ota
           (cd dist && zip -r "../ota-dist/ota/bundle-${CHANNEL}-${VERSION}.zip" .)
@@ -43,6 +55,7 @@ jobs:
           {
             "version": "${VERSION}",
             "url": "https://rudrakshmala.github.io/Clean_Eat/ota/bundle-${CHANNEL}-${VERSION}.zip",
+            "checksum": "${SHA256}",
             "sha256": "${SHA256}"
           }
           EOF

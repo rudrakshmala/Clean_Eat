@@ -1,8 +1,74 @@
-import React from 'react';
-import { Settings, X, RefreshCw, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Settings, X, RefreshCw, ShieldCheck, Download } from 'lucide-react';
+import {
+  checkAndDownloadOtaUpdate,
+  DEFAULT_OTA_MANIFEST_URL,
+  getInstalledOtaVersion,
+} from '../services/otaUpdater.js';
+import {
+  checkForApkUpdate,
+  DEFAULT_APK_VERSION_URL,
+  getInstalledApkVersion,
+} from '../services/apkUpdater.js';
 
 export default function SettingsModal({ isOpen, onClose, onResetDefaults }) {
+  const [checking, setChecking] = useState(false);
+  const [webVersion, setWebVersion] = useState(null);
+  const [apkInfo, setApkInfo] = useState(null);
+  const [latestOta, setLatestOta] = useState(null);
+  const [latestApkCode, setLatestApkCode] = useState(null);
+  const [statusMsg, setStatusMsg] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let active = true;
+    Promise.all([getInstalledOtaVersion(), getInstalledApkVersion()]).then(
+      ([webVer, apkVer]) => {
+        if (!active) return;
+        setWebVersion(webVer);
+        setApkInfo(apkVer);
+      }
+    );
+    return () => {
+      active = false;
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
+
+  const handleCheckUpdates = async () => {
+    setChecking(true);
+    setStatusMsg('');
+    try {
+      const [otaRes, apkRes, otaManifestRes, apkManifestRes] = await Promise.all([
+        checkAndDownloadOtaUpdate({ force: true }),
+        checkForApkUpdate({ force: true }),
+        fetch(DEFAULT_OTA_MANIFEST_URL, { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null),
+        fetch(DEFAULT_APK_VERSION_URL, { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null),
+      ]);
+
+      if (otaManifestRes?.version) setLatestOta(otaManifestRes.version);
+      if (typeof apkManifestRes?.versionCode === 'number') {
+        setLatestApkCode(apkManifestRes.versionCode);
+      }
+
+      if (otaRes?.updated) {
+        setStatusMsg('New web update downloaded — restart app to apply.');
+      } else if (apkRes?.available) {
+        setStatusMsg(`New APK v${apkRes.update.versionName} available.`);
+      } else if (otaManifestRes || apkManifestRes) {
+        setStatusMsg('You are up to date.');
+      } else {
+        setStatusMsg('Could not reach update server.');
+      }
+    } finally {
+      setChecking(false);
+    }
+  };
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -30,6 +96,35 @@ export default function SettingsModal({ isOpen, onClose, onResetDefaults }) {
           <p>
             All meal plans and recipes are filtered locally against your diet, allergies, and dislikes. General guidance, not medical advice.
           </p>
+        </div>
+
+        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="text-xs text-slate-600 space-y-0.5">
+              <div>
+                <span className="font-semibold text-slate-800">Web bundle:</span>{' '}
+                {webVersion || 'web'}
+                {latestOta ? ` (latest: ${latestOta})` : ''}
+              </div>
+              <div>
+                <span className="font-semibold text-slate-800">APK versionCode:</span>{' '}
+                {apkInfo?.versionCode ?? 'N/A'}
+                {latestApkCode != null ? ` (latest: ${latestApkCode})` : ''}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={handleCheckUpdates}
+              disabled={checking}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50 shrink-0"
+            >
+              <Download className="w-3.5 h-3.5" />
+              {checking ? 'Checking...' : 'Check for updates'}
+            </button>
+          </div>
+          {statusMsg && (
+            <p className="text-[11px] font-medium text-slate-600">{statusMsg}</p>
+          )}
         </div>
 
         <div className="flex items-center justify-between pt-2">

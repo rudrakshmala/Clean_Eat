@@ -56,6 +56,17 @@ export async function checkForApkUpdate({
   }
 }
 
+export async function getInstalledApkVersion() {
+  if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() !== 'android') {
+    return null;
+  }
+  try {
+    return await ApkUpdater.getAppVersion();
+  } catch {
+    return null;
+  }
+}
+
 export async function installApkUpdate(update) {
   return ApkUpdater.downloadAndInstall({
     url: update.apkUrl,
