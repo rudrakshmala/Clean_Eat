@@ -1,0 +1,301 @@
+id,name,cuisine,meal_type,diet_class,kcal,protein_g,carbs_g,fat_g,fiber_g,variant_tags
+rec_10477,South Indian Roasted Chana Mix with Apple (Pre Workout) - Large Portion,South Indian,pre_workout,vegan,378.08,15.9,46.83,13.12,22.88,portion:1.5x
+rec_01825,Maharashtrian Rohu Fish Green Peas with Whole Wheat Roti - Light Portion,Maharashtrian,lunch,non_veg,374.47,26.8,44.27,9.78,9.8,portion:0.75x
+rec_00410,Punjabi Egg White Cauliflower with Jowar Bhakri - Oil-Light,Punjabi,lunch,eggetarian,373.8,25.84,50.91,5.82,12.18,method:oil_light
+rec_12150,Continental Whey Shake with Banana (Pre Workout) + Pea Protein Boost,Continental,pre_workout,pure_veg,336.7,44.78,21.92,7.14,3.37,protein:ing_pea_protein
+rec_04507,Street-Food-Lite Moong Dal Broccoli with Quinoa + Pea Protein Boost,Street-Food-Lite,dinner,vegan,610.18,42.74,81.51,12.79,14.75,protein:ing_pea_protein
+rec_04013,Rajasthani Kala Chana Capsicum with Bajra Bhakri - Oil-Light,Rajasthani,lunch,pure_veg,483.15,21.09,72.38,10.9,27.32,method:oil_light
+rec_03658,Hyderabadi Rohu Fish Broccoli with Quinoa + Soya Boost,Hyderabadi,lunch,non_veg,561.23,48.25,57.4,15.68,12.06,protein:ing_soya_chunks
+rec_02287,Bengali Egg White Green Peas with Whole Wheat Roti + Pea Protein Boost,Bengali,lunch,eggetarian,518.08,45.24,60.88,9.8,13.37,protein:ing_pea_protein
+rec_12067,Continental Roasted Chana Mix with Banana (Post Workout) - Light Portion,Continental,post_workout,vegan,209.28,8.51,28.55,6.29,10.82,portion:0.75x
+rec_01680,Maharashtrian Whole Egg Spinach with Brown Rice + Egg White Boost,Maharashtrian,lunch,eggetarian,516.23,32.5,51.88,19.71,7.18,protein:ing_egg_white
+rec_11088,Rajasthani Whey Shake with Banana (Pre Workout),Rajasthani,pre_workout,pure_veg,260.7,28.38,21.12,6.54,3.07,portion:1x
+rec_12136,Continental Whey Shake with Apple (Snack),Continental,snack,pure_veg,233.9,27.64,14.3,6.9,3.91,portion:1x
+rec_08936,Asian Egg White Oats Bowl + Sattu Boost,Asian,breakfast,eggetarian,404.75,26.11,51.66,10.07,9.28,protein:ing_sattu
+rec_01425,Maharashtrian Kabuli Chana Cauliflower with Jowar Bhakri - Large Portion,Maharashtrian,dinner,vegan,801.27,32.57,120.52,18.5,36.41,portion:1.5x
+rec_09675,Gujarati Roasted Chana Mix with Apple (Snack) + Pea Protein Boost,Gujarati,snack,vegan,328.05,27.0,32.02,9.35,15.55,protein:ing_pea_protein
+rec_06913,Punjabi Egg White Chilla - Oil-Light,Punjabi,breakfast,eggetarian,314.15,26.2,35.07,6.71,7.42,method:oil_light
+rec_00521,Punjabi Chicken Breast Cauliflower with Jowar Bhakri + Pea Protein Boost,Punjabi,lunch,non_veg,571.3,57.39,50.66,13.26,12.48,protein:ing_pea_protein
+rec_00489,Punjabi Chicken Breast Spinach with Brown Rice + Paneer Boost,Punjabi,dinner,non_veg,589.05,52.76,51.98,17.55,7.18,protein:ing_paneer_lowfat
+rec_01536,Maharashtrian Paneer Broccoli with Quinoa - Large Portion,Maharashtrian,lunch,pure_veg,895.77,46.36,75.53,46.43,13.22,portion:1.5x
+rec_03583,Hyderabadi Whole Egg Green Peas with Whole Wheat Roti + Egg White Boost,Hyderabadi,dinner,eggetarian,559.38,36.93,60.43,19.2,13.07,protein:ing_egg_white
+rec_03812,Rajasthani Soya Chunks Spinach with Brown Rice + Paneer Boost,Rajasthani,lunch,pure_veg,576.3,44.66,66.83,14.14,13.03,protein:ing_paneer_lowfat
+rec_08280,Rajasthani Soya Chunks Oats Bowl - Oil-Light,Rajasthani,breakfast,pure_veg,349.15,25.6,47.84,6.21,11.08,method:oil_light
+rec_09864,Maharashtrian Sprouts Chaat with Apple (Pre Workout) - Light Portion,Maharashtrian,pre_workout,vegan,202.05,10.04,27.34,5.25,9.31,portion:0.75x
+rec_00435,Punjabi Whole Egg Spinach with Brown Rice + Sattu Boost,Punjabi,lunch,eggetarian,562.8,28.32,65.77,20.83,9.93,protein:ing_sattu
+rec_09196,Continental Egg White Poha + Egg White Boost,Continental,breakfast,eggetarian,377.4,27.65,50.29,6.42,2.74,protein:ing_egg_white
+rec_03258,Hyderabadi Moong Dal Green Peas with Whole Wheat Roti + Sattu Boost,Hyderabadi,lunch,vegan,651.33,32.45,105.11,11.04,21.46,protein:ing_sattu
+rec_11732,Asian Sattu Drink with Banana (Snack),Asian,snack,vegan,278.85,10.75,40.55,7.91,6.92,portion:1x
+rec_10648,Hyderabadi Sprouts Chaat with Banana (Pre Workout),Hyderabadi,pre_workout,vegan,296.2,14.13,43.27,6.64,11.57,portion:1x
+rec_11491,Mediterranean Sattu Drink with Apple (Pre Workout) - Large Portion,Mediterranean,pre_workout,vegan,378.08,15.02,50.6,12.41,11.64,portion:1.5x
+rec_08929,Asian Paneer Oats Bowl + Paneer Boost,Asian,breakfast,pure_veg,529.7,33.83,38.63,26.75,6.53,protein:ing_paneer_lowfat
+rec_06874,Continental Salmon Cauliflower with Jowar Bhakri + Sattu Boost,Continental,lunch,non_veg,603.03,40.86,64.38,18.51,14.93,protein:ing_sattu
+rec_03612,Hyderabadi Chicken Breast Capsicum with Bajra Bhakri + Soya Boost,Hyderabadi,lunch,non_veg,581.23,53.37,54.89,14.85,14.19,protein:ing_soya_chunks
+rec_07360,Maharashtrian Egg White Chilla - Oil-Light,Maharashtrian,breakfast,eggetarian,313.75,26.2,35.07,6.71,7.42,method:oil_light
+rec_09655,Gujarati Sattu Drink with Apple (Post Workout),Gujarati,post_workout,vegan,252.05,10.01,33.73,8.27,7.76,portion:1x
+rec_04558,Street-Food-Lite Kabuli Chana Cauliflower with Jowar Bhakri,Street-Food-Lite,lunch,vegan,534.18,21.71,80.34,12.34,24.27,portion:1x
+rec_00107,Punjabi Moong Dal Broccoli with Quinoa - Oil-Light,Punjabi,lunch,pure_veg,503.8,26.34,80.71,8.7,14.45,method:oil_light
+rec_02616,South Indian Moong Dal Capsicum with Bajra Bhakri - Light Portion,South Indian,dinner,vegan,389.9,17.41,58.65,8.89,12.43,portion:0.75x
+rec_11439,Mediterranean Sprouts Chaat with Apple (Snack) + Pea Protein Boost,Mediterranean,snack,vegan,345.4,29.79,37.25,7.6,12.71,protein:ing_pea_protein
+rec_06925,Punjabi Soya Chunks Chilla + Tofu Boost,Punjabi,breakfast,pure_veg,481.4,40.8,47.46,14.36,13.35,protein:ing_tofu
+rec_05575,Mediterranean Rohu Fish Cauliflower with Jowar Bhakri + Sattu Boost,Mediterranean,dinner,non_veg,554.23,38.36,64.38,14.52,14.93,protein:ing_sattu
+rec_04553,Street-Food-Lite Kabuli Chana Capsicum with Bajra Bhakri - Oil-Light,Street-Food-Lite,dinner,vegan,504.04,21.09,77.12,10.9,23.03,method:oil_light
+rec_02548,South Indian Tofu Green Peas with Whole Wheat Roti - Light Portion,South Indian,dinner,vegan,401.07,23.59,46.79,14.46,11.87,portion:0.75x
+rec_03528,Hyderabadi Egg White Green Peas with Whole Wheat Roti + Sattu Boost,Hyderabadi,lunch,eggetarian,534.33,34.47,74.61,10.5,15.82,protein:ing_sattu
+rec_05515,Mediterranean Chicken Breast Cauliflower with Jowar Bhakri - Oil-Light,Mediterranean,lunch,non_veg,463.24,40.99,49.86,9.16,12.18,method:oil_light
+rec_01675,Maharashtrian Whole Egg Spinach with Brown Rice + Soya Boost,Maharashtrian,lunch,eggetarian,555.68,35.69,59.5,19.66,10.43,protein:ing_soya_chunks
+rec_01520,Maharashtrian Kala Chana Green Peas with Whole Wheat Roti + Tofu Boost,Maharashtrian,lunch,vegan,637.03,34.19,86.45,17.44,30.83,protein:ing_tofu
+rec_06225,Asian Salmon Broccoli with Quinoa,Asian,dinner,non_veg,523.78,37.75,49.15,19.55,8.81,portion:1x
+rec_01585,Maharashtrian Low-Fat Paneer Broccoli with Quinoa + Soya Boost,Maharashtrian,dinner,pure_veg,623.43,51.41,60.4,20.48,12.06,protein:ing_soya_chunks
+rec_05882,Asian Kala Chana Capsicum with Bajra Bhakri + Sattu Boost,Asian,dinner,vegan,605.78,26.71,86.91,15.7,30.07,protein:ing_sattu
+rec_05636,Mediterranean Salmon Cauliflower with Jowar Bhakri + Chicken Boost,Mediterranean,lunch,non_veg,600.78,52.11,49.86,19.16,12.18,protein:ing_chicken_breast
+rec_09892,Maharashtrian Sattu Drink with Apple (Snack) - Light Portion,Maharashtrian,snack,vegan,188.85,7.5,25.27,6.2,5.81,portion:0.75x
+rec_04334,Rajasthani Rohu Fish Cauliflower with Jowar Bhakri + Pea Protein Boost,Rajasthani,dinner,non_veg,539.1,49.13,50.66,13.82,12.48,protein:ing_pea_protein
+rec_00712,Gujarati Soya Chunks Capsicum with Bajra Bhakri - Large Portion,Gujarati,dinner,vegan,723.34,48.41,92.24,16.96,25.18,portion:1.5x
+rec_11956,Continental Sprouts Chaat with Banana (Snack) - Large Portion,Continental,snack,vegan,444.3,21.2,64.91,9.96,17.36,portion:1.5x
+rec_07528,Maharashtrian Tofu Toast + Tofu Boost,Maharashtrian,breakfast,vegan,413.4,30.42,32.22,19.56,8.3,protein:ing_tofu
+rec_08786,Mediterranean Paneer Upma + Tofu Boost,Mediterranean,breakfast,pure_veg,519.0,29.23,46.1,24.66,5.01,protein:ing_tofu
+rec_02046,Bengali Kabuli Chana Cauliflower with Jowar Bhakri - Large Portion,Bengali,lunch,vegan,801.27,32.57,120.52,18.5,36.41,portion:1.5x
+rec_06202,Asian Rohu Fish Green Peas with Whole Wheat Roti - Light Portion,Asian,dinner,non_veg,374.47,26.8,44.27,9.78,9.8,portion:0.75x
+rec_01292,Maharashtrian Tofu Capsicum with Bajra Bhakri - Oil-Light,Maharashtrian,dinner,vegan,468.84,27.83,50.0,18.02,13.7,method:oil_light
+rec_09045,Asian Egg White Ragi Dosa - Large Portion,Asian,breakfast,eggetarian,448.5,26.76,60.03,9.85,11.46,portion:1.5x
+rec_04804,Street-Food-Lite Egg White Green Peas with Whole Wheat Roti (Quinoa Swap),Street-Food-Lite,lunch,eggetarian,458.28,30.04,56.96,11.84,10.55,carb:ing_quinoa
+rec_10300,Bengali Whey Shake with Banana (Pre Workout) + Tofu Boost,Bengali,pre_workout,pure_veg,347.1,37.86,22.8,11.76,4.45,protein:ing_tofu
+rec_10134,Bengali Sprouts Chaat with Banana (Post Workout),Bengali,post_workout,vegan,296.2,14.13,43.27,6.64,11.57,portion:1x
+rec_05926,Asian Paneer Capsicum with Bajra Bhakri + Sattu Boost,Asian,lunch,pure_veg,677.23,33.39,62.36,31.98,13.69,protein:ing_sattu
+rec_09460,Punjabi Greek Yogurt Bowl with Banana (Pre Workout) + Tofu Boost,Punjabi,pre_workout,pure_veg,345.6,27.21,27.75,14.16,4.45,protein:ing_tofu
+rec_03151,Hyderabadi Tofu Broccoli with Quinoa + Pea Protein Boost,Hyderabadi,dinner,vegan,587.98,47.37,53.31,22.4,11.87,protein:ing_pea_protein
+rec_11544,Mediterranean Roasted Chana Mix with Banana (Post Workout) + Pea Protein Boost,Mediterranean,post_workout,vegan,354.85,27.74,38.84,8.99,14.71,protein:ing_pea_protein
+rec_01140,Gujarati Chicken Breast Cauliflower with Jowar Bhakri + Tofu Boost,Gujarati,dinner,non_veg,580.58,50.47,51.54,17.88,13.56,protein:ing_tofu
+rec_00751,Gujarati Moong Dal Broccoli with Quinoa + Pea Protein Boost,Gujarati,dinner,vegan,610.18,42.74,81.51,12.79,14.75,protein:ing_pea_protein
+rec_10835,Hyderabadi Whey Shake with Apple (Pre Workout) + Soya Boost,Hyderabadi,pre_workout,pure_veg,320.15,40.64,22.55,7.03,7.16,protein:ing_soya_chunks
+rec_03734,Hyderabadi Salmon Cauliflower with Jowar Bhakri - Light Portion,Hyderabadi,dinner,non_veg,382.64,26.42,37.4,12.86,9.13,portion:0.75x
+rec_04742,Street-Food-Lite Low-Fat Paneer Cauliflower with Jowar Bhakri + Paneer Boost,Street-Food-Lite,lunch,pure_veg,623.18,49.09,54.36,22.52,12.18,protein:ing_paneer_lowfat
+rec_01308,Maharashtrian Tofu Green Peas with Whole Wheat Roti - Oil-Light,Maharashtrian,dinner,vegan,505.94,31.45,62.39,15.84,15.83,method:oil_light
+rec_03815,Rajasthani Soya Chunks Broccoli with Quinoa - Large Portion,Rajasthani,dinner,pure_veg,743.32,53.11,96.0,17.37,21.99,portion:1.5x
+rec_01655,Maharashtrian Egg White Cauliflower with Jowar Bhakri + Sattu Boost,Maharashtrian,lunch,eggetarian,496.43,31.47,65.43,10.62,14.93,protein:ing_sattu
+rec_06228,Asian Salmon Broccoli with Quinoa - Oil-Light,Asian,dinner,non_veg,492.84,37.75,49.15,16.05,8.81,method:oil_light
+rec_04555,Street-Food-Lite Kabuli Chana Capsicum with Bajra Bhakri + Tofu Boost,Street-Food-Lite,dinner,vegan,621.38,30.57,78.8,19.62,24.41,protein:ing_tofu
+rec_07429,Maharashtrian Paneer Poha (Quinoa Swap),Maharashtrian,breakfast,pure_veg,462.0,22.49,41.8,22.66,5.68,carb:ing_quinoa
+rec_10416,South Indian Sattu Drink with Banana (Snack) + Tofu Boost,South Indian,snack,vegan,365.25,20.23,42.23,13.13,8.3,protein:ing_tofu
+rec_05978,Asian Low-Fat Paneer Cauliflower with Jowar Bhakri - Large Portion,Asian,lunch,pure_veg,786.27,53.83,79.29,27.03,18.27,portion:1.5x
+rec_02665,South Indian Kabuli Chana Cauliflower with Jowar Bhakri,South Indian,dinner,vegan,532.64,21.71,80.34,12.34,24.27,portion:1x
+rec_06066,Asian Whole Egg Broccoli with Quinoa + Paneer Boost,Asian,lunch,eggetarian,586.68,39.84,51.42,25.98,8.81,protein:ing_paneer_lowfat
+rec_05821,Asian Rajma Spinach with Brown Rice - Oil-Light,Asian,lunch,vegan,484.34,20.99,82.07,7.08,17.97,method:oil_light
+rec_03433,Hyderabadi Paneer Green Peas with Whole Wheat Roti (Quinoa Swap),Hyderabadi,lunch,pure_veg,638.28,32.59,57.11,31.14,10.55,carb:ing_quinoa
+rec_10981,Rajasthani Sattu Drink with Apple (Post Workout) + Pea Protein Boost,Rajasthani,post_workout,vegan,328.05,26.41,34.53,8.87,8.06,protein:ing_pea_protein
+rec_04375,Rajasthani Salmon Capsicum with Bajra Bhakri - Large Portion,Rajasthani,dinner,non_veg,769.05,51.91,69.96,28.91,16.41,portion:1.5x
+rec_11499,Mediterranean Sattu Drink with Banana (Post Workout) + Soya Boost,Mediterranean,post_workout,vegan,365.1,23.75,48.8,8.04,10.17,protein:ing_soya_chunks
+rec_11200,Street-Food-Lite Sprouts Chaat with Apple (Post Workout) + Soya Boost,Street-Food-Lite,post_workout,vegan,355.65,26.39,44.7,7.12,15.66,protein:ing_soya_chunks
+rec_10618,South Indian Pea Protein Shake with Apple (Pre Workout) + Sattu Boost,South Indian,pre_workout,vegan,329.15,32.36,29.12,8.65,7.11,protein:ing_sattu
+rec_01170,Gujarati Rohu Fish Broccoli with Quinoa,Gujarati,lunch,non_veg,474.98,35.25,49.15,15.55,8.81,portion:1x
+rec_09981,Maharashtrian Greek Yogurt Bowl with Apple (Snack) + Sattu Boost,Maharashtrian,snack,pure_veg,324.65,22.62,33.77,10.6,6.66,protein:ing_sattu
+rec_10404,South Indian Sprouts Chaat with Banana (Post Workout) + Pea Protein Boost,South Indian,post_workout,vegan,372.2,30.53,44.07,7.24,11.87,protein:ing_pea_protein
+rec_02804,South Indian Paneer Green Peas with Whole Wheat Roti - Light Portion,South Indian,dinner,pure_veg,464.97,23.54,45.17,21.33,9.8,portion:0.75x
+rec_08752,Mediterranean Egg White Poha - Light Portion,Mediterranean,breakfast,eggetarian,248.39,13.38,37.24,4.73,2.06,portion:0.75x
+rec_11947,Asian Pea Protein Shake with Apple (Post Workout),Asian,post_workout,vegan,236.9,26.74,14.6,7.35,4.36,portion:1x
+rec_04011,Rajasthani Kala Chana Capsicum with Bajra Bhakri - Light Portion,Rajasthani,lunch,pure_veg,385.68,15.83,54.3,10.75,20.5,portion:0.75x
+rec_02678,South Indian Kabuli Chana Green Peas with Whole Wheat Roti + Tofu Boost,South Indian,lunch,vegan,656.94,34.19,91.2,17.44,26.54,protein:ing_tofu
+rec_07574,Bengali Paneer Chilla + Paneer Boost,Bengali,breakfast,pure_veg,553.05,39.55,36.57,27.19,7.42,protein:ing_paneer_lowfat
+rec_06217,Asian Salmon Spinach with Brown Rice - Oil-Light,Asian,lunch,non_veg,474.59,33.8,50.48,14.1,7.18,method:oil_light
+rec_04423,Street-Food-Lite Tofu Broccoli with Quinoa + Pea Protein Boost,Street-Food-Lite,dinner,vegan,587.98,47.37,53.31,22.4,11.87,protein:ing_pea_protein
+rec_10486,South Indian Roasted Chana Mix with Banana (Post Workout) + Tofu Boost,South Indian,post_workout,vegan,365.25,20.82,39.72,13.61,15.79,protein:ing_tofu
+rec_11275,Street-Food-Lite Roasted Chana Mix with Banana (Post Workout) - Light Portion,Street-Food-Lite,post_workout,vegan,209.28,8.51,28.55,6.29,10.82,portion:0.75x
+rec_09126,Continental Soya Chunks Chilla - Oil-Light,Continental,breakfast,vegan,372.1,31.32,45.78,6.64,11.97,method:oil_light
+rec_03599,Hyderabadi Chicken Breast Broccoli with Quinoa - Large Portion,Hyderabadi,dinner,non_veg,760.77,65.26,73.73,22.49,13.22,portion:1.5x
+rec_11217,Street-Food-Lite Sattu Drink with Apple (Snack) + Pea Protein Boost,Street-Food-Lite,snack,vegan,328.05,26.41,34.53,8.87,8.06,protein:ing_pea_protein
+rec_05314,Mediterranean Paneer Cauliflower with Jowar Bhakri + Sattu Boost,Mediterranean,lunch,pure_veg,676.43,34.02,65.58,29.92,14.93,protein:ing_sattu
+rec_00917,Gujarati Paneer Broccoli with Quinoa + Soya Boost,Gujarati,dinner,pure_veg,683.43,43.91,58.6,31.08,12.06,protein:ing_soya_chunks
+rec_03753,Hyderabadi Salmon Green Peas with Whole Wheat Roti + Egg White Boost,Hyderabadi,lunch,non_veg,595.48,48.04,59.66,17.27,13.07,protein:ing_egg_white
+rec_00526,Punjabi Chicken Breast Green Peas with Whole Wheat Roti - Light Portion,Punjabi,dinner,non_veg,399.45,32.99,44.27,9.36,9.8,portion:0.75x
+rec_05169,Mediterranean Kabuli Chana Broccoli with Quinoa + Sattu Boost,Mediterranean,dinner,vegan,639.43,29.85,94.16,15.97,23.65,protein:ing_sattu
+rec_06573,Continental Low-Fat Paneer Spinach with Brown Rice - Oil-Light,Continental,lunch,pure_veg,487.99,34.46,53.48,14.91,7.18,method:oil_light
+rec_04387,Rajasthani Salmon Cauliflower with Jowar Bhakri - Oil-Light,Rajasthani,lunch,non_veg,480.4,35.23,49.86,13.71,12.18,method:oil_light
+rec_01085,Gujarati Whole Egg Cauliflower with Jowar Bhakri + Tofu Boost,Gujarati,lunch,eggetarian,561.08,33.6,52.31,24.36,13.56,protein:ing_tofu
+rec_03457,Hyderabadi Low-Fat Paneer Capsicum with Bajra Bhakri + Soya Boost,Hyderabadi,dinner,pure_veg,611.23,48.27,57.89,20.21,14.19,protein:ing_soya_chunks
+rec_09293,Continental Paneer Toast + Sattu Boost,Continental,breakfast,pure_veg,484.65,27.15,43.66,22.4,7.83,protein:ing_sattu
+rec_11763,Asian Sattu Drink with Banana (Post Workout) + Soya Boost,Asian,post_workout,vegan,365.1,23.75,48.8,8.04,10.17,protein:ing_soya_chunks
+rec_05156,Mediterranean Kabuli Chana Spinach with Brown Rice - Light Portion,Mediterranean,lunch,vegan,396.24,15.22,60.71,9.5,14.46,portion:0.75x
+rec_03484,Hyderabadi Egg White Spinach with Brown Rice - Large Portion,Hyderabadi,lunch,eggetarian,598.39,36.62,77.3,14.56,10.77,portion:1.5x
+rec_10739,Hyderabadi Roasted Chana Mix with Apple (Pre Workout),Hyderabadi,pre_workout,vegan,252.05,10.6,31.22,8.75,15.25,portion:1x
+rec_08180,Hyderabadi Tofu Toast - Oil-Light,Hyderabadi,breakfast,vegan,304.9,20.94,30.54,11.84,6.92,method:oil_light
+rec_06483,Continental Kala Chana Spinach with Brown Rice - Large Portion,Continental,lunch,vegan,761.22,30.42,114.33,19.09,35.34,portion:1.5x
+rec_10533,South Indian Greek Yogurt Bowl with Banana (Post Workout) + Sattu Boost,South Indian,post_workout,pure_veg,351.45,23.36,40.6,10.24,5.82,protein:ing_sattu
+rec_07518,Maharashtrian Soya Chunks Ragi Dosa - Oil-Light,Maharashtrian,breakfast,vegan,335.25,22.96,50.73,4.0,12.19,method:oil_light
+rec_02341,Bengali Whole Egg Green Peas with Whole Wheat Roti + Egg White Boost,Bengali,dinner,eggetarian,559.38,36.93,60.43,19.2,13.07,protein:ing_egg_white
+rec_04340,Rajasthani Rohu Fish Green Peas with Whole Wheat Roti - Large Portion,Rajasthani,lunch,non_veg,751.5,53.6,88.55,19.65,19.61,portion:1.5x
+rec_02288,Bengali Egg White Green Peas with Whole Wheat Roti + Paneer Boost,Bengali,lunch,eggetarian,541.08,42.04,61.58,13.7,13.07,protein:ing_paneer_lowfat
+rec_04041,Rajasthani Paneer Spinach with Brown Rice - Large Portion,Rajasthani,dinner,pure_veg,870.07,40.44,77.52,43.51,10.77,portion:1.5x
+rec_12206,Continental Pea Protein Shake with Banana (Post Workout) - Large Portion,Continental,post_workout,vegan,395.55,41.22,32.13,10.48,5.28,portion:1.5x
+rec_09198,Continental Egg White Poha (Brown Rice Swap),Continental,breakfast,eggetarian,334.8,18.8,48.16,6.84,4.12,carb:ing_rice_brown
+rec_08831,Mediterranean Egg White Ragi Dosa + Sattu Boost,Mediterranean,breakfast,eggetarian,391.25,23.46,54.55,7.86,10.39,protein:ing_sattu
+rec_04305,Rajasthani Rohu Fish Broccoli with Quinoa,Rajasthani,dinner,non_veg,476.1,35.25,49.15,15.55,8.81,portion:1x
+rec_09578,Gujarati Sprouts Chaat with Banana (Snack),Gujarati,snack,vegan,296.2,14.13,43.27,6.64,11.57,portion:1x
+rec_07020,Punjabi Paneer Upma,Punjabi,breakfast,pure_veg,433.4,19.75,44.42,19.44,3.63,portion:1x
+rec_09561,Punjabi Pea Protein Shake with Apple (Pre Workout) + Tofu Boost,Punjabi,pre_workout,vegan,323.3,36.22,16.28,12.57,5.74,protein:ing_tofu
+rec_06544,Continental Paneer Capsicum with Bajra Bhakri - Oil-Light,Continental,dinner,pure_veg,554.04,27.77,47.84,27.18,10.94,method:oil_light
+rec_05931,Asian Paneer Cauliflower with Jowar Bhakri - Large Portion,Asian,dinner,pure_veg,876.27,42.58,76.59,42.93,18.27,portion:1.5x
+rec_03594,Hyderabadi Chicken Breast Spinach with Brown Rice + Paneer Boost,Hyderabadi,lunch,non_veg,587.93,52.76,51.98,17.55,7.18,protein:ing_paneer_lowfat
+rec_02267,Bengali Egg White Capsicum with Bajra Bhakri + Pea Protein Boost,Bengali,lunch,eggetarian,480.98,41.62,48.49,11.98,11.24,protein:ing_pea_protein
+rec_08349,Rajasthani Egg White Upma,Rajasthani,breakfast,eggetarian,315.2,19.6,44.42,5.96,3.63,portion:1x
+rec_08086,Hyderabadi Egg White Poha - Light Portion,Hyderabadi,breakfast,eggetarian,248.39,13.38,37.24,4.73,2.06,portion:0.75x
+rec_01490,Maharashtrian Kala Chana Spinach with Brown Rice + Pea Protein Boost,Maharashtrian,lunch,vegan,583.48,36.68,77.02,13.33,23.86,protein:ing_pea_protein
+rec_00772,Gujarati Moong Dal Green Peas with Whole Wheat Roti + Soya Boost,Gujarati,lunch,vegan,645.33,39.83,98.84,9.87,21.96,protein:ing_soya_chunks
+rec_01797,Maharashtrian Rohu Fish Broccoli with Quinoa + Sattu Boost,Maharashtrian,dinner,non_veg,567.23,40.87,63.67,16.86,11.56,protein:ing_sattu
+rec_02505,Bengali Salmon Green Peas with Whole Wheat Roti - Oil-Light,Bengali,lunch,non_veg,517.74,38.23,59.03,13.59,13.07,method:oil_light
+rec_10281,Bengali Whey Shake with Banana (Snack) - Light Portion,Bengali,snack,pure_veg,195.52,21.29,15.84,4.91,2.3,portion:0.75x
+rec_02622,South Indian Moong Dal Capsicum with Bajra Bhakri + Pea Protein Boost,South Indian,dinner,vegan,596.44,39.61,79.0,12.52,16.88,protein:ing_pea_protein
+rec_11150,Rajasthani Pea Protein Shake with Banana (Post Workout) - Large Portion,Rajasthani,post_workout,vegan,395.55,41.22,32.13,10.48,5.28,portion:1.5x
+rec_06917,Punjabi Egg White Chilla + Pea Protein Boost,Punjabi,breakfast,eggetarian,412.65,42.6,35.87,9.81,7.72,protein:ing_pea_protein
+rec_09772,Gujarati Whey Shake with Banana (Pre Workout) + Tofu Boost,Gujarati,pre_workout,pure_veg,347.1,37.86,22.8,11.76,4.45,protein:ing_tofu
+rec_01041,Gujarati Egg White Green Peas with Whole Wheat Roti - Oil-Light,Gujarati,lunch,eggetarian,411.14,28.84,60.08,5.7,13.07,method:oil_light
+rec_06305,Continental Tofu Green Peas with Whole Wheat Roti - Large Portion,Continental,dinner,vegan,805.32,47.17,93.59,29.01,23.74,portion:1.5x
+rec_06253,Asian Salmon Cauliflower with Jowar Bhakri + Sattu Boost,Asian,dinner,non_veg,603.03,40.86,64.38,18.51,14.93,protein:ing_sattu
+rec_09764,Gujarati Whey Shake with Apple (Snack) + Tofu Boost,Gujarati,snack,pure_veg,320.3,37.12,15.98,12.12,5.29,protein:ing_tofu
+rec_07669,Bengali Soya Chunks Poha (Quinoa Swap),Bengali,breakfast,vegan,402.15,27.46,52.51,9.11,10.23,carb:ing_quinoa
+rec_08670,Mediterranean Paneer Chilla - Large Portion,Mediterranean,breakfast,pure_veg,681.07,39.52,52.6,34.03,11.13,portion:1.5x
+rec_04120,Rajasthani Low-Fat Paneer Cauliflower with Jowar Bhakri + Pea Protein Boost,Rajasthani,dinner,pure_veg,601.3,52.29,53.66,18.62,12.48,protein:ing_pea_protein
+rec_09065,Asian Tofu Toast + Soya Boost,Asian,breakfast,vegan,413.25,33.94,38.79,14.46,10.17,protein:ing_soya_chunks
+rec_00189,Punjabi Rajma Spinach with Brown Rice,Punjabi,dinner,pure_veg,516.4,20.99,82.07,10.58,17.97,portion:1x
+rec_11146,Rajasthani Pea Protein Shake with Apple (Pre Workout) + Sattu Boost,Rajasthani,pre_workout,vegan,329.15,32.36,29.12,8.65,7.11,protein:ing_sattu
+rec_11809,Asian Roasted Chana Mix with Apple (Post Workout),Asian,post_workout,vegan,252.05,10.6,31.22,8.75,15.25,portion:1x
+rec_01877,Maharashtrian Salmon Cauliflower with Jowar Bhakri + Pea Protein Boost,Maharashtrian,lunch,non_veg,586.78,51.63,50.66,17.81,12.48,protein:ing_pea_protein
+rec_11170,Street-Food-Lite Sprouts Chaat with Apple (Snack) - Light Portion,Street-Food-Lite,snack,vegan,202.05,10.04,27.34,5.25,9.31,portion:0.75x
+rec_08798,Mediterranean Egg White Upma + Paneer Boost,Mediterranean,breakfast,eggetarian,413.4,32.8,45.92,10.46,3.63,protein:ing_paneer_lowfat
+rec_04372,Rajasthani Salmon Broccoli with Quinoa + Chicken Boost,Rajasthani,lunch,non_veg,614.9,54.62,49.15,21.5,8.81,protein:ing_chicken_breast
+rec_10502,South Indian Greek Yogurt Bowl with Banana (Snack) + Pea Protein Boost,South Indian,snack,pure_veg,335.2,34.13,26.87,9.54,3.37,protein:ing_pea_protein
+rec_05574,Mediterranean Rohu Fish Cauliflower with Jowar Bhakri + Tofu Boost,Mediterranean,dinner,non_veg,548.38,42.21,51.54,18.44,13.56,protein:ing_tofu
+rec_01828,Maharashtrian Rohu Fish Green Peas with Whole Wheat Roti + Soya Boost,Maharashtrian,lunch,non_veg,586.13,48.73,67.28,13.23,16.32,protein:ing_soya_chunks
+rec_04809,Street-Food-Lite Whole Egg Spinach with Brown Rice - Oil-Light,Street-Food-Lite,dinner,eggetarian,438.49,22.69,51.25,16.03,7.18,method:oil_light
+rec_07124,Gujarati Tofu Chilla - Large Portion,Gujarati,breakfast,vegan,582.97,38.64,54.7,23.89,13.89,portion:1.5x
+rec_02592,South Indian Soya Chunks Green Peas with Whole Wheat Roti - Oil-Light,South Indian,lunch,vegan,487.62,35.89,73.88,5.62,18.92,method:oil_light
+rec_07434,Maharashtrian Egg White Poha - Oil-Light,Maharashtrian,breakfast,eggetarian,308.5,17.84,49.66,3.74,2.74,method:oil_light
+rec_00054,Punjabi Soya Chunks Spinach with Brown Rice + Sattu Boost,Punjabi,lunch,pure_veg,569.55,37.09,79.86,10.94,15.78,protein:ing_sattu
+rec_11831,Asian Greek Yogurt Bowl with Apple (Snack) + Paneer Boost,Asian,snack,pure_veg,331.4,30.19,20.75,13.8,3.91,protein:ing_paneer_lowfat
+rec_11792,Asian Roasted Chana Mix with Banana (Pre Workout) + Tofu Boost,Asian,pre_workout,vegan,365.25,20.82,39.72,13.61,15.79,protein:ing_tofu
+rec_04316,Rajasthani Rohu Fish Capsicum with Bajra Bhakri,Rajasthani,lunch,non_veg,463.9,32.11,46.64,15.28,10.94,portion:1x
+rec_08202,Hyderabadi Egg White Toast + Paneer Boost,Hyderabadi,breakfast,eggetarian,373.2,34.58,30.64,12.12,5.08,protein:ing_paneer_lowfat
+rec_02928,South Indian Whole Egg Broccoli with Quinoa + Tofu Boost,South Indian,dinner,eggetarian,572.54,36.12,51.6,26.7,10.19,protein:ing_tofu
+rec_08318,Rajasthani Egg White Poha (Quinoa Swap),Rajasthani,breakfast,eggetarian,344.6,22.34,41.8,9.18,5.68,carb:ing_quinoa
+rec_01744,Maharashtrian Chicken Breast Broccoli with Quinoa + Chicken Boost,Maharashtrian,lunch,non_veg,597.18,60.38,49.15,16.95,8.81,protein:ing_chicken_breast
+rec_10245,Bengali Greek Yogurt Bowl with Apple (Snack) + Sattu Boost,Bengali,snack,pure_veg,324.65,22.62,33.77,10.6,6.66,protein:ing_sattu
+rec_04890,Street-Food-Lite Chicken Breast Capsicum with Bajra Bhakri + Chicken Boost,Street-Food-Lite,lunch,non_veg,584.98,57.25,46.64,16.67,10.94,protein:ing_chicken_breast
+rec_10469,South Indian Roasted Chana Mix with Banana (Pre Workout) - Light Portion,South Indian,pre_workout,vegan,209.28,8.51,28.55,6.29,10.82,portion:0.75x
+rec_09978,Maharashtrian Greek Yogurt Bowl with Apple (Snack) - Large Portion,Maharashtrian,snack,pure_veg,348.6,25.48,28.87,13.95,5.87,portion:1.5x
+rec_03259,Hyderabadi Moong Dal Green Peas with Whole Wheat Roti + Pea Protein Boost,Hyderabadi,lunch,vegan,635.08,43.23,91.39,10.34,19.01,protein:ing_pea_protein
+rec_06127,Asian Chicken Breast Capsicum with Bajra Bhakri + Tofu Boost,Asian,lunch,non_veg,581.38,49.85,48.32,19.94,12.32,protein:ing_tofu
+rec_02647,South Indian Kabuli Chana Spinach with Brown Rice + Sattu Boost,South Indian,lunch,vegan,619.64,25.9,95.49,14.03,22.02,protein:ing_sattu
+rec_08838,Mediterranean Soya Chunks Ragi Dosa - Oil-Light,Mediterranean,breakfast,vegan,335.25,22.96,50.73,4.0,12.19,method:oil_light
+rec_08690,Mediterranean Soya Chunks Chilla - Oil-Light,Mediterranean,breakfast,vegan,372.1,31.32,45.78,6.64,11.97,method:oil_light
+rec_00010,Punjabi Tofu Broccoli with Quinoa,Punjabi,lunch,pure_veg,513.1,30.96,52.51,21.8,11.57,portion:1x
+rec_09814,Gujarati Pea Protein Shake with Banana (Pre Workout),Gujarati,pre_workout,vegan,263.7,27.48,21.42,6.99,3.52,portion:1x
+rec_05311,Mediterranean Paneer Cauliflower with Jowar Bhakri - Oil-Light,Mediterranean,lunch,pure_veg,553.24,28.39,51.06,25.12,12.18,method:oil_light
+rec_08006,Hyderabadi Paneer Chilla + Soya Boost,Hyderabadi,breakfast,pure_veg,540.3,39.35,43.32,22.81,10.67,protein:ing_soya_chunks
+rec_00320,Punjabi Paneer Green Peas with Whole Wheat Roti - Light Portion,Punjabi,dinner,pure_veg,466.95,23.54,45.17,21.33,9.8,portion:0.75x
+rec_01833,Maharashtrian Rohu Fish Green Peas with Whole Wheat Roti + Egg White Boost,Maharashtrian,lunch,non_veg,546.68,45.54,59.66,13.28,13.07,protein:ing_egg_white
+rec_05948,Asian Paneer Green Peas with Whole Wheat Roti (Brown Rice Swap),Asian,lunch,pure_veg,629.28,29.05,63.47,28.8,8.99,carb:ing_rice_brown
+rec_05039,Mediterranean Tofu Broccoli with Quinoa - Large Portion,Mediterranean,lunch,vegan,767.97,46.45,78.77,32.69,17.35,portion:1.5x
+rec_03924,Rajasthani Kabuli Chana Capsicum with Bajra Bhakri + Paneer Boost,Rajasthani,lunch,pure_veg,635.1,34.29,78.62,18.9,23.03,protein:ing_paneer_lowfat
+rec_00950,Gujarati Paneer Green Peas with Whole Wheat Roti (Brown Rice Swap),Gujarati,lunch,pure_veg,629.28,29.05,63.47,28.8,8.99,carb:ing_rice_brown
+rec_03947,Rajasthani Rajma Spinach with Brown Rice - Large Portion,Rajasthani,dinner,pure_veg,774.6,31.49,123.11,15.87,26.96,portion:1.5x
+rec_09296,Continental Egg White Toast,Continental,breakfast,eggetarian,274.2,21.38,29.14,7.62,5.08,portion:1x
+rec_01291,Maharashtrian Tofu Capsicum with Bajra Bhakri - Large Portion,Maharashtrian,dinner,vegan,749.67,41.74,75.0,32.28,20.55,portion:1.5x
+rec_01404,Maharashtrian Kabuli Chana Spinach with Brown Rice + Tofu Boost,Maharashtrian,lunch,vegan,615.33,29.76,82.64,17.95,20.65,protein:ing_tofu
+rec_11992,Continental Sprouts Chaat with Apple (Post Workout) + Soya Boost,Continental,post_workout,vegan,355.65,26.39,44.7,7.12,15.66,protein:ing_soya_chunks
+rec_07963,South Indian Tofu Toast + Soya Boost,South Indian,breakfast,vegan,412.15,33.94,38.79,14.46,10.17,protein:ing_soya_chunks
+rec_01134,Gujarati Chicken Breast Capsicum with Bajra Bhakri + Chicken Boost,Gujarati,lunch,non_veg,584.98,57.25,46.64,16.67,10.94,protein:ing_chicken_breast
+rec_08728,Mediterranean Soya Chunks Oats Bowl + Sattu Boost,Mediterranean,breakfast,vegan,463.1,31.22,62.36,10.01,13.83,protein:ing_sattu
+rec_02061,Bengali Kabuli Chana Green Peas with Whole Wheat Roti (Brown Rice Swap),Bengali,dinner,vegan,579.28,22.37,92.75,12.52,21.08,carb:ing_rice_brown
+rec_02104,Bengali Kala Chana Spinach with Brown Rice,Bengali,dinner,vegan,507.48,20.28,76.22,12.73,23.56,portion:1x
+rec_10810,Hyderabadi Whey Shake with Banana (Snack) - Large Portion,Hyderabadi,snack,pure_veg,391.05,42.57,31.68,9.81,4.61,portion:1.5x
+rec_07788,South Indian Paneer Chilla + Soya Boost,South Indian,breakfast,pure_veg,539.2,39.35,43.32,22.81,10.67,protein:ing_soya_chunks
+rec_09008,Asian Egg White Upma,Asian,breakfast,eggetarian,314.4,19.6,44.42,5.96,3.63,portion:1x
+rec_02706,South Indian Rajma Capsicum with Bajra Bhakri + Pea Protein Boost,South Indian,dinner,vegan,595.79,38.2,79.03,12.85,22.03,protein:ing_pea_protein
+rec_04343,Rajasthani Rohu Fish Green Peas with Whole Wheat Roti + Tofu Boost,Rajasthani,lunch,non_veg,587.4,45.21,60.71,18.32,14.45,protein:ing_tofu
+rec_08646,Street-Food-Lite Egg White Toast + Soya Boost,Street-Food-Lite,breakfast,eggetarian,360.45,34.38,37.39,7.75,8.33,protein:ing_soya_chunks
+rec_09939,Maharashtrian Roasted Chana Mix with Apple (Snack) + Pea Protein Boost,Maharashtrian,snack,vegan,328.05,27.0,32.02,9.35,15.55,protein:ing_pea_protein
+rec_06933,Punjabi Tofu Oats Bowl + Soya Boost,Punjabi,breakfast,pure_veg,452.35,33.04,46.78,15.62,11.62,protein:ing_soya_chunks
+rec_03471,Hyderabadi Low-Fat Paneer Green Peas with Whole Wheat Roti,Hyderabadi,dinner,pure_veg,562.08,38.89,62.03,17.9,13.07,portion:1x
+rec_08836,Mediterranean Soya Chunks Ragi Dosa - Light Portion,Mediterranean,breakfast,vegan,268.12,17.19,38.0,4.92,9.13,portion:0.75x
+rec_11960,Continental Sprouts Chaat with Banana (Snack) + Pea Protein Boost,Continental,snack,vegan,372.2,30.53,44.07,7.24,11.87,protein:ing_pea_protein
+rec_11303,Street-Food-Lite Greek Yogurt Bowl with Apple (Snack) + Paneer Boost,Street-Food-Lite,snack,pure_veg,331.4,30.19,20.75,13.8,3.91,protein:ing_paneer_lowfat
+rec_03296,Hyderabadi Kabuli Chana Green Peas with Whole Wheat Roti - Large Portion,Hyderabadi,dinner,vegan,858.12,37.06,134.27,18.32,37.74,portion:1.5x
+rec_11681,Mediterranean Pea Protein Shake with Banana (Post Workout) + Sattu Boost,Mediterranean,post_workout,vegan,355.95,33.1,35.95,8.29,6.27,protein:ing_sattu
+rec_05108,Mediterranean Soya Chunks Green Peas with Whole Wheat Roti + Tofu Boost,Mediterranean,lunch,vegan,605.73,45.37,75.56,14.34,20.3,protein:ing_tofu
+rec_06538,Continental Paneer Broccoli with Quinoa + Sattu Boost,Continental,lunch,pure_veg,689.43,36.53,64.88,32.25,11.56,protein:ing_sattu
+rec_11005,Rajasthani Roasted Chana Mix with Apple (Pre Workout) - Large Portion,Rajasthani,pre_workout,vegan,378.08,15.9,46.83,13.12,22.88,portion:1.5x
+rec_06119,Asian Chicken Breast Broccoli with Quinoa + Paneer Boost,Asian,dinner,non_veg,606.18,56.7,50.65,19.5,8.81,protein:ing_paneer_lowfat
+rec_07178,Gujarati Egg White Oats Bowl + Soya Boost,Gujarati,breakfast,eggetarian,398.75,33.48,45.38,8.89,9.78,protein:ing_soya_chunks
+rec_08480,Street-Food-Lite Tofu Oats Bowl - Oil-Light,Street-Food-Lite,breakfast,vegan,343.2,20.04,38.53,12.99,8.37,method:oil_light
+rec_07398,Maharashtrian Egg White Oats Bowl + Sattu Boost,Maharashtrian,breakfast,eggetarian,404.75,26.11,51.66,10.07,9.28,protein:ing_sattu
+rec_01983,Bengali Moong Dal Spinach with Brown Rice + Tofu Boost,Bengali,lunch,vegan,602.33,31.88,83.72,15.47,14.2,protein:ing_tofu
+rec_04062,Rajasthani Paneer Capsicum with Bajra Bhakri + Tofu Boost,Rajasthani,dinner,pure_veg,672.5,37.25,49.52,35.9,12.32,protein:ing_tofu
+rec_03682,Hyderabadi Rohu Fish Cauliflower with Jowar Bhakri + Sattu Boost,Hyderabadi,lunch,non_veg,554.23,38.36,64.38,14.52,14.93,protein:ing_sattu
+rec_01050,Gujarati Whole Egg Spinach with Brown Rice,Gujarati,dinner,eggetarian,469.43,22.69,51.25,19.53,7.18,portion:1x
+rec_05540,Mediterranean Rohu Fish Spinach with Brown Rice + Soya Boost,Mediterranean,lunch,non_veg,542.98,44.3,58.73,13.73,10.43,protein:ing_soya_chunks
+rec_00345,Punjabi Low-Fat Paneer Broccoli with Quinoa + Sattu Boost,Punjabi,dinner,pure_veg,630.55,44.03,66.67,21.66,11.56,protein:ing_sattu
+rec_09639,Gujarati Sattu Drink with Banana (Pre Workout) + Sattu Boost,Gujarati,pre_workout,vegan,371.1,16.38,55.08,9.21,9.67,protein:ing_sattu
+rec_09076,Asian Paneer Toast + Pea Protein Boost,Asian,breakfast,pure_veg,468.4,37.93,29.94,21.7,5.38,protein:ing_pea_protein
+rec_03771,Rajasthani Tofu Broccoli with Quinoa + Tofu Boost,Rajasthani,lunch,pure_veg,599.5,40.45,54.19,27.01,12.95,protein:ing_tofu
+rec_09642,Gujarati Sattu Drink with Apple (Pre Workout) - Light Portion,Gujarati,pre_workout,vegan,188.85,7.5,25.27,6.2,5.81,portion:0.75x
+rec_03609,Hyderabadi Chicken Breast Capsicum with Bajra Bhakri - Light Portion,Hyderabadi,lunch,non_veg,370.79,30.28,34.98,10.99,8.2,portion:0.75x
+rec_00118,Punjabi Moong Dal Capsicum with Bajra Bhakri + Tofu Boost,Punjabi,dinner,pure_veg,609.5,32.69,79.88,17.14,17.96,protein:ing_tofu
+rec_01164,Gujarati Rohu Fish Spinach with Brown Rice + Tofu Boost,Gujarati,dinner,non_veg,543.13,40.78,52.16,18.83,8.56,protein:ing_tofu
+rec_11598,Mediterranean Greek Yogurt Bowl with Apple (Post Workout) + Pea Protein Boost,Mediterranean,post_workout,pure_veg,308.4,33.39,20.05,9.9,4.21,protein:ing_pea_protein
+rec_10340,Bengali Pea Protein Shake with Apple (Snack) + Sattu Boost,Bengali,snack,vegan,329.15,32.36,29.12,8.65,7.11,protein:ing_sattu
+rec_00965,Gujarati Low-Fat Paneer Broccoli with Quinoa + Tofu Boost,Gujarati,lunch,pure_veg,623.58,47.89,53.83,25.57,10.19,protein:ing_tofu
+rec_03751,Hyderabadi Salmon Green Peas with Whole Wheat Roti + Pea Protein Boost,Hyderabadi,lunch,non_veg,624.68,54.63,59.83,17.69,13.37,protein:ing_pea_protein
+rec_01105,Gujarati Chicken Breast Spinach with Brown Rice - Oil-Light,Gujarati,lunch,non_veg,457.99,39.56,50.48,9.55,7.18,method:oil_light
+rec_00515,Punjabi Chicken Breast Cauliflower with Jowar Bhakri - Light Portion,Punjabi,lunch,non_veg,371.02,30.74,37.4,9.45,9.13,portion:0.75x
+rec_05414,Mediterranean Egg White Cauliflower with Jowar Bhakri + Egg White Boost,Mediterranean,lunch,eggetarian,450.98,35.65,51.54,9.5,12.18,protein:ing_egg_white
+rec_01161,Gujarati Rohu Fish Spinach with Brown Rice - Large Portion,Gujarati,dinner,non_veg,685.09,46.95,75.72,20.41,10.77,portion:1.5x
+rec_08424,Rajasthani Egg White Toast - Light Portion,Rajasthani,breakfast,eggetarian,206.7,16.04,21.86,5.76,3.81,portion:0.75x
+rec_03900,Rajasthani Kabuli Chana Spinach with Brown Rice - Large Portion,Rajasthani,lunch,pure_veg,795.07,30.42,121.45,19.09,28.9,portion:1.5x
+rec_04563,Street-Food-Lite Kabuli Chana Cauliflower with Jowar Bhakri + Tofu Boost,Street-Food-Lite,lunch,vegan,620.58,31.19,82.02,17.55,25.65,protein:ing_tofu
+rec_10961,Rajasthani Sattu Drink with Apple (Pre Workout),Rajasthani,pre_workout,vegan,252.05,10.01,33.73,8.27,7.76,portion:1x
+rec_07954,South Indian Soya Chunks Ragi Dosa - Oil-Light,South Indian,breakfast,vegan,334.7,22.96,50.73,4.0,12.19,method:oil_light
+rec_03511,Hyderabadi Egg White Capsicum with Bajra Bhakri + Egg White Boost,Hyderabadi,lunch,eggetarian,451.78,35.03,48.32,11.56,10.94,protein:ing_egg_white
+rec_08835,Mediterranean Soya Chunks Ragi Dosa,Mediterranean,breakfast,vegan,357.35,22.96,50.73,6.5,12.19,portion:1x
+rec_02168,Bengali Paneer Capsicum with Bajra Bhakri + Soya Boost,Bengali,lunch,pure_veg,671.23,40.77,56.09,30.8,14.19,protein:ing_soya_chunks
+rec_11852,Asian Greek Yogurt Bowl with Banana (Post Workout) + Tofu Boost,Asian,post_workout,pure_veg,345.6,27.21,27.75,14.16,4.45,protein:ing_tofu
+rec_09356,Punjabi Sattu Drink with Banana (Snack),Punjabi,snack,vegan,278.85,10.75,40.55,7.91,6.92,portion:1x
+rec_09441,Punjabi Greek Yogurt Bowl with Banana (Snack) - Light Portion,Punjabi,snack,pure_veg,194.4,13.3,19.55,6.71,2.3,portion:0.75x
+rec_07745,Bengali Tofu Toast + Soya Boost,Bengali,breakfast,vegan,413.25,33.94,38.79,14.46,10.17,protein:ing_soya_chunks
+rec_03982,Rajasthani Rajma Green Peas with Whole Wheat Roti - Light Portion,Rajasthani,dinner,pure_veg,419.36,19.08,67.99,7.5,17.9,portion:0.75x
+rec_07750,Bengali Paneer Toast - Light Portion,Bengali,breakfast,pure_veg,294.74,16.15,21.86,15.88,3.81,portion:0.75x
+rec_06670,Continental Whole Egg Spinach with Brown Rice - Light Portion,Continental,lunch,eggetarian,351.45,17.01,38.4,14.6,5.38,portion:0.75x
+rec_03120,South Indian Salmon Cauliflower with Jowar Bhakri + Paneer Boost,South Indian,lunch,non_veg,608.24,48.43,51.36,21.71,12.18,protein:ing_paneer_lowfat
+rec_01546,Maharashtrian Paneer Capsicum with Bajra Bhakri - Oil-Light,Maharashtrian,dinner,pure_veg,554.04,27.77,47.84,27.18,10.94,method:oil_light
+rec_01589,Maharashtrian Low-Fat Paneer Broccoli with Quinoa + Paneer Boost,Maharashtrian,dinner,pure_veg,636.18,51.61,53.65,24.85,8.81,protein:ing_paneer_lowfat
+rec_10797,Hyderabadi Greek Yogurt Bowl with Banana (Post Workout) + Sattu Boost,Hyderabadi,post_workout,pure_veg,351.45,23.36,40.6,10.24,5.82,protein:ing_sattu
+rec_07063,Punjabi Paneer Ragi Dosa + Sattu Boost,Punjabi,breakfast,pure_veg,510.25,23.61,54.55,21.35,10.39,protein:ing_sattu
+rec_05805,Asian Kabuli Chana Cauliflower with Jowar Bhakri + Tofu Boost,Asian,lunch,vegan,620.58,31.19,82.02,17.55,25.65,protein:ing_tofu
+rec_06940,Punjabi Paneer Oats Bowl - Large Portion,Punjabi,breakfast,pure_veg,647.25,30.94,55.7,33.38,9.79,portion:1.5x
+rec_06736,Continental Chicken Breast Broccoli with Quinoa + Soya Boost,Continental,lunch,non_veg,593.43,56.51,57.4,15.12,12.06,protein:ing_soya_chunks
+rec_07652,Bengali Egg White Poha - Oil-Light,Bengali,breakfast,eggetarian,308.5,17.84,49.66,3.74,2.74,method:oil_light
+rec_11946,Asian Pea Protein Shake with Banana (Post Workout) + Pea Protein Boost,Asian,post_workout,vegan,339.7,43.88,22.22,7.59,3.82,protein:ing_pea_protein
+rec_00888,Gujarati Kala Chana Cauliflower with Jowar Bhakri - Large Portion,Gujarati,lunch,vegan,769.09,32.57,113.4,18.5,42.84,portion:1.5x
+rec_11033,Rajasthani Greek Yogurt Bowl with Apple (Snack) - Light Portion,Rajasthani,snack,pure_veg,174.3,12.74,14.44,6.97,2.93,portion:0.75x
+rec_10707,Hyderabadi Sattu Drink with Banana (Post Workout) + Soya Boost,Hyderabadi,post_workout,vegan,365.1,23.75,48.8,8.04,10.17,protein:ing_soya_chunks
+rec_10588,South Indian Whey Shake with Apple (Post Workout) + Tofu Boost,South Indian,post_workout,pure_veg,320.3,37.12,15.98,12.12,5.29,protein:ing_tofu
+rec_01613,Maharashtrian Low-Fat Paneer Green Peas with Whole Wheat Roti + Tofu Boost,Maharashtrian,lunch,pure_veg,648.48,48.37,63.71,23.12,14.45,protein:ing_tofu
+rec_00994,Gujarati Low-Fat Paneer Green Peas with Whole Wheat Roti + Pea Protein Boost,Gujarati,dinner,pure_veg,638.08,55.29,62.83,18.5,13.37,protein:ing_pea_protein
+rec_06597,Continental Low-Fat Paneer Cauliflower with Jowar Bhakri,Continental,dinner,pure_veg,524.18,35.89,52.86,18.02,12.18,portion:1x
+rec_11932,Asian Pea Protein Shake with Banana (Pre Workout) + Pea Protein Boost,Asian,pre_workout,vegan,339.7,43.88,22.22,7.59,3.82,protein:ing_pea_protein
+rec_05560,Mediterranean Rohu Fish Capsicum with Bajra Bhakri - Large Portion,Mediterranean,lunch,non_veg,694.17,48.17,69.96,22.92,16.41,portion:1.5x
+rec_01791,Maharashtrian Rohu Fish Broccoli with Quinoa,Maharashtrian,dinner,non_veg,474.98,35.25,49.15,15.55,8.81,portion:1x
+rec_04074,Rajasthani Paneer Cauliflower with Jowar Bhakri + Paneer Boost,Rajasthani,lunch,pure_veg,684.3,41.59,52.56,33.12,12.18,protein:ing_paneer_lowfat
+rec_03140,Hyderabadi Tofu Spinach with Brown Rice + Soya Boost,Hyderabadi,lunch,vegan,579.98,40.02,62.09,19.98,13.19,protein:ing_soya_chunks
+rec_03117,South Indian Salmon Cauliflower with Jowar Bhakri + Tofu Boost,South Indian,lunch,non_veg,595.64,44.71,51.54,22.43,13.56,protein:ing_tofu
+rec_08787,Mediterranean Paneer Upma + Sattu Boost,Mediterranean,breakfast,pure_veg,524.85,25.38,58.95,20.74,6.38,protein:ing_sattu
+rec_07351,Maharashtrian Paneer Chilla - Oil-Light,Maharashtrian,breakfast,pure_veg,431.95,26.35,35.07,20.19,7.42,method:oil_light
+rec_02297,Bengali Whole Egg Spinach with Brown Rice + Tofu Boost,Bengali,dinner,eggetarian,555.83,32.17,52.93,24.75,8.56,protein:ing_tofu
+rec_03007,South Indian Chicken Breast Cauliflower with Jowar Bhakri + Egg White Boost,South Indian,lunch,non_veg,539.44,50.8,50.49,12.84,12.18,protein:ing_egg_white
+rec_04564,Street-Food-Lite Kabuli Chana Cauliflower with Jowar Bhakri + Sattu Boost,Street-Food-Lite,lunch,vegan,626.43,27.34,94.87,13.64,27.02,protein:ing_sattu
+rec_07580,Bengali Egg White Chilla + Tofu Boost,Bengali,breakfast,eggetarian,422.25,35.68,36.75,14.43,8.8,protein:ing_tofu
+rec_04093,Rajasthani Low-Fat Paneer Spinach with Brown Rice + Pea Protein Boost,Rajasthani,lunch,pure_veg,596.05,50.86,54.28,19.01,7.48,protein:ing_pea_protein
+rec_01236,Gujarati Salmon Broccoli with Quinoa + Egg White Boost,Gujarati,dinner,non_veg,570.58,47.56,49.78,19.73,8.81,protein:ing_egg_white
+rec_07261,Gujarati Egg White Upma + Egg White Boost,Gujarati,breakfast,eggetarian,361.2,29.41,45.05,6.14,3.63,protein:ing_egg_white
+rec_09017,Asian Egg White Upma + Egg White Boost,Asian,breakfast,eggetarian,361.2,29.41,45.05,6.14,3.63,protein:ing_egg_white
+rec_01605,Maharashtrian Low-Fat Paneer Cauliflower with Jowar Bhakri + Sattu Boost,Maharashtrian,dinner,pure_veg,616.43,41.52,67.38,19.32,14.93,protein:ing_sattu
+rec_00829,Gujarati Rajma Broccoli with Quinoa - Light Portion,Gujarati,dinner,vegan,399.67,18.71,60.55,9.34,14.7,portion:0.75x

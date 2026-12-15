@@ -1,41 +1,54 @@
 /**
- * Build a deduplicated grocery list from a 7-day meal plan,
- * summing ingredient quantities in grams.
+ * Builds a weekly grocery list from real ingredient grams in a 7-day meal plan,
+ * grouped by shop aisle.
  */
-export function buildGroceryListFromPlan(weeklyPlan) {
-  if (!weeklyPlan || typeof weeklyPlan !== 'object') return [];
 
+const CATEGORY_TO_AISLE = {
+  grain: 'Grains & Millets',
+  pulse: 'Pulses & Legumes',
+  vegetable: 'Vegetables',
+  fruit: 'Fruits',
+  dairy: 'Dairy & Soy',
+  soy: 'Dairy & Soy',
+  egg: 'Eggs, Meat & Fish',
+  meat: 'Eggs, Meat & Fish',
+  fish: 'Eggs, Meat & Fish',
+  nut_seed: 'Nuts & Seeds',
+  oil_fat: 'Oils & Fats',
+  spice_herb: 'Spices & Condiments',
+  condiment: 'Spices & Condiments',
+  supplement: 'Supplements',
+};
+
+export function buildWeeklyGroceryList(plan) {
+  if (!plan) return {};
   const totals = new Map();
 
-  for (const dayData of Object.values(weeklyPlan)) {
-    const meals = dayData?.meals || dayData;
-    if (!meals || typeof meals !== 'object') continue;
-
-    for (const meal of Object.values(meals)) {
+  for (const dayObj of Object.values(plan)) {
+    if (!dayObj || !dayObj.meals) continue;
+    for (const meal of Object.values(dayObj.meals)) {
       if (!meal || !Array.isArray(meal.ingredients)) continue;
       for (const ing of meal.ingredients) {
-        const key = ing.foodId || ing.name;
-        if (!key) continue;
-        const existing = totals.get(key);
-        const grams = Number(ing.grams) || 0;
-        if (existing) {
-          existing.grams = Math.round((existing.grams + grams) * 10) / 10;
-        } else {
-          totals.set(key, {
-            id: `groc-${key}`,
-            foodId: ing.foodId || null,
-            name: ing.name,
-            grams: Math.round(grams * 10) / 10,
-            amount: `${Math.round(grams)}g`,
-            completed: false,
-          });
-        }
+        const key = ing.id || ing.name;
+        const existing = totals.get(key) || {
+          id: ing.id,
+          name: ing.name,
+          aisle: CATEGORY_TO_AISLE[ing.category] || 'Other',
+          totalGrams: 0,
+        };
+        existing.totalGrams = Math.round((existing.totalGrams + (Number(ing.grams) || 0)) * 10) / 10;
+        totals.set(key, existing);
       }
     }
   }
 
-  return Array.from(totals.values()).map((item) => ({
-    ...item,
-    amount: `${Math.round(item.grams)}g`,
-  }));
+  const grouped = {};
+  for (const item of totals.values()) {
+    if (!grouped[item.aisle]) grouped[item.aisle] = [];
+    grouped[item.aisle].push(item);
+  }
+  for (const aisle of Object.keys(grouped)) {
+    grouped[aisle].sort((a, b) => a.name.localeCompare(b.name));
+  }
+  return grouped;
 }

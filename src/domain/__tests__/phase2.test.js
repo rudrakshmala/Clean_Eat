@@ -1,99 +1,78 @@
 import { describe, it, expect } from 'vitest';
-import { calculateNutritionPlan } from '../nutrition.js';
-import { generateWeeklyMealPlan, findSwapAlternatives } from '../mealPlanner.js';
-import { findMatchingRecipes } from '../recipes.js';
-import { buildGroceryListFromPlan } from '../grocery.js';
-import { DIET_TYPES } from '../diet.js';
+import {
+  generateWeeklyMealPlan,
+  getSwapCandidates,
+  getGapFixers,
+  computeProteinTargetG,
+} from '../mealPlanner.js';
+import { buildWeeklyGroceryList } from '../grocery.js';
+import { computeDailyCompletion, computeStreak } from '../tracking.js';
 
-describe('Phase 2: Food DB, Meal Plan Generator (50+ profiles), Recipes & Grocery', () => {
-  it('generates valid 7-day plans for 50 varied profiles within calorie and protein limits', () => {
-    const diets = [DIET_TYPES.VEGAN, DIET_TYPES.PURE_VEG, DIET_TYPES.EGGETARIAN, DIET_TYPES.NON_VEG];
-    const goals = ['fat-loss', 'maintenance', 'muscle-gain'];
-    const genders = ['male', 'female'];
-    const activities = [1.2, 1.4, 1.55, 1.725];
-
-    let tested = 0;
-    for (let i = 0; i < 50; i++) {
-      const gender = genders[i % genders.length];
-      const age = 20 + (i % 35);
-      const weightKg = 52 + (i % 35);
-      const heightCm = 155 + (i % 30);
-      const activity = activities[i % activities.length];
-      const goal = goals[i % goals.length];
-      const dietStyle = diets[i % diets.length];
-
-      const nut = calculateNutritionPlan({
-        gender,
-        age,
-        weightKg,
-        targetWeightKg: weightKg,
-        heightCm,
-        activity,
-        goal,
-      });
-      expect(nut.valid).toBe(true);
-
-      const result = generateWeeklyMealPlan({
-        targetCalories: nut.targetCalories,
-        targetProteinG: nut.proteinG,
+describe('Phase 2: Target-Solving Planner, Swaps, Gap Fixers, Grocery & Tracking', () => {
+  it('generates 7-day no-repeat plans hitting +-5% calories and protein target across all 4 diets', () => {
+    const diets = ['vegan', 'pure-veg', 'eggetarian', 'non-veg'];
+    for (const dietStyle of diets) {
+      const targetCalories = 2000;
+      const targetProteinG = computeProteinTargetG(75, 'fat_loss'); // 135g
+      const res = generateWeeklyMealPlan({
+        targetCalories,
+        targetProteinG,
         dietStyle,
-        allergies: [],
-        dislikes: '',
-        goal,
-        mealsPerDay: i % 2 === 0 ? 4 : 3,
-        workoutDays: ['Monday', 'Wednesday', 'Friday'],
-        allowRepeats: true,
+        mealsPerDay: 4,
       });
 
-      expect(result.success).toBe(true);
-      for (const dayData of Object.values(result.plan)) {
-        const diffPct = Math.abs(dayData.totalCalories - dayData.targetCalories) / dayData.targetCalories;
+      expect(res.success).toBe(true);
+      const seenIds = new Set();
+      for (const [day, dayObj] of Object.entries(res.plan)) {
+        const diffPct = Math.abs(dayObj.totals.calories - dayObj.targetCalories) / dayObj.targetCalories;
         expect(diffPct).toBeLessThanOrEqual(0.05);
-        expect(dayData.totalProtein).toBeGreaterThanOrEqual(nut.proteinG * 0.9);
+        expect(dayObj.totals.protein).toBeGreaterThanOrEqual(targetProteinG * 0.95);
+
+        for (const meal of Object.values(dayObj.meals)) {
+          expect(seenIds.has(meal.id)).toBe(false);
+          seenIds.add(meal.id);
+          if (dietStyle === 'vegan') expect(meal.diet_class).toBe('vegan');
+          if (dietStyle === 'pure-veg') expect(['vegan', 'pure_veg']).toContain(meal.diet_class);
+          if (dietStyle === 'eggetarian') expect(['vegan', 'pure_veg', 'eggetarian']).toContain(meal.diet_class);
+        }
       }
-      tested++;
     }
-    expect(tested).toBe(50);
   });
 
-  it('matches real recipes by pantry, time limit, and meal type, and scales servings', () => {
-    const matches = findMatchingRecipes({
-      pantryIngredients: ['Paneer'],
-      mealType: 'Dinner',
-      maxTime: 25,
-      userProfile: { dietStyle: 'pure-veg', allergies: [] },
-      servings: 2,
-    });
-    expect(matches.length).toBeGreaterThan(0);
-    expect(matches[0].title).toContain('Paneer');
-  });
-
-  it('builds a deduplicated grocery list from a 7-day plan', () => {
-    const result = generateWeeklyMealPlan({
-      targetCalories: 1800,
-      targetProteinG: 100,
-      dietStyle: 'pure-veg',
-      allowRepeats: true,
-    });
-    expect(result.success).toBe(true);
-    const list = buildGroceryListFromPlan(result.plan);
-    expect(list.length).toBeGreaterThan(0);
-    const names = list.map((i) => i.name);
-    expect(new Set(names).size).toBe(names.length);
-  });
-
-  it('finds safe swap alternatives respecting diet and allergies', () => {
-    const matches = findMatchingRecipes({
-      pantryIngredients: ['Oats'],
-      mealType: 'Breakfast',
-      maxTime: 20,
-      userProfile: { dietStyle: 'vegan', allergies: ['peanut'] },
-    });
-    expect(matches.length).toBeGreaterThan(0);
-    const swaps = findSwapAlternatives(matches[0], { dietStyle: 'vegan', allergies: ['peanut'] });
+  it('swap candidates strictly match diet_class and +-15% kcal', () => {
+    const res = generateWeeklyMealPlan({ targetCalories: 1800, targetProteinG: 120, dietStyle: 'vegan' });
+    const sampleMeal = res.plan.Monday.meals.lunch;
+    const swaps = getSwapCandidates(sampleMeal, { dietStyle: 'vegan' }, 5);
+    expect(swaps.length).toBeGreaterThan(0);
+    const baseKcal = sampleMeal.kcal / (sampleMeal.scaleFactor || 1);
     for (const s of swaps) {
-      expect(s.allergens).not.toContain('peanut');
-      expect(s.allergens).not.toContain('dairy');
+      expect(s.diet_class).toBe(sampleMeal.diet_class);
+      expect(s.kcal).toBeGreaterThanOrEqual(baseKcal * 0.85);
+      expect(s.kcal).toBeLessThanOrEqual(baseKcal * 1.15);
     }
+  });
+
+  it('gap fixers never offer animal products to vegan users', () => {
+    const veganFixers = getGapFixers(20, 'vegan');
+    expect(veganFixers.every((f) => f.diet_class === 'vegan')).toBe(true);
+  });
+
+  it('builds weekly grocery list grouped by shop aisle with real grams', () => {
+    const res = generateWeeklyMealPlan({ targetCalories: 1800, targetProteinG: 120, dietStyle: 'pure-veg' });
+    const grocery = buildWeeklyGroceryList(res.plan);
+    const aisles = Object.keys(grocery);
+    expect(aisles.length).toBeGreaterThan(2);
+    const firstItem = grocery[aisles[0]][0];
+    expect(firstItem.totalGrams).toBeGreaterThan(0);
+  });
+
+  it('computes daily completion rings and consecutive-day streaks', () => {
+    const completion = computeDailyCompletion([{ kcal: 900, protein: 60 }], 1800, 120);
+    expect(completion.caloriePct).toBe(50);
+    expect(completion.proteinPct).toBe(50);
+    expect(completion.remainingProteinG).toBe(60);
+
+    const streak = computeStreak(['2026-12-15', '2026-12-14', '2026-12-13', '2026-12-10']);
+    expect(streak).toBe(3);
   });
 });
