@@ -4,6 +4,7 @@ import {
   ChevronRight, Award, Flame, Printer, Dumbbell, HeartPulse, Leaf, Utensils, User, Edit3
 } from 'lucide-react';
 import { DEFAULT_WEEKLY_PLAN_PURE_VEG, DEFAULT_WEEKLY_PLAN_NON_VEG } from '../data/defaultData';
+import { generateSmartWeeklyPlan } from '../domain/smartPlanner';
 
 export default function MealPlanner({ 
   weeklyPlan, 
@@ -32,54 +33,36 @@ export default function MealPlanner({
 
   const caloriePct = Math.min(100, Math.round((dayCalories / targetDailyCalories) * 100));
 
-  // AI Meal Template Generator strictly separated by diet
+  // AI Meal Template Generator powered by 1,600-recipe database & calorie-scaled
   const handleAutoGenerate = (planType) => {
     setGenerating(true);
     setTimeout(() => {
-      let newPlan = {};
+      let diet = userProfile?.dietStyle || 'pure-veg';
+      let goalCalories = targetDailyCalories;
 
-      if (planType === "pure-veg") {
-        newPlan = { ...DEFAULT_WEEKLY_PLAN_PURE_VEG };
-      } else if (planType === "non-veg") {
-        newPlan = { ...DEFAULT_WEEKLY_PLAN_NON_VEG };
-      } else if (planType === "fat-loss-veg") {
-        // Strict pure veg calorie deficit
-        daysOfWeek.forEach(d => {
-          newPlan[d] = {
-            Breakfast: { name: "Moong Dal Cheela with Grated Paneer & Mint Chutney", cal: 290, p: 20, c: 28, f: 10 },
-            Lunch: { name: "1 Whole Wheat Roti + Large Bowl Yellow Dal + Lauki Sabzi + Cucumber Salad", cal: 410, p: 21, c: 56, f: 8 },
-            Dinner: { name: "Low-Fat Paneer & Bell Pepper Tikka Skillet + Phulka", cal: 380, p: 26, c: 26, f: 16 },
-            Snack: { name: "Spiced Buttermilk (Chaas with Jeera) & Roasted Makhana", cal: 130, p: 6, c: 18, f: 3 }
-          };
-        });
-      } else if (planType === "muscle-gain") {
-        // High protein hypertrophy
-        if (isUserPureVeg) {
-          daysOfWeek.forEach(d => {
-            newPlan[d] = {
-              Breakfast: { name: "Loaded Oats with Milk, Sliced Banana, Peanut Butter & Almonds", cal: 520, p: 24, c: 72, f: 16 },
-              Lunch: { name: "3 Rotis + Double Dal Tadka + 150g Soya Matar Curry + Curd", cal: 680, p: 52, c: 78, f: 18 },
-              Dinner: { name: "Paneer Bhurji (200g) with 2 Whole Wheat Phulkas & Salad", cal: 590, p: 44, c: 46, f: 24 },
-              Snack: { name: "Chilled Sattu High-Protein Shake with Jaggery & Milk", cal: 310, p: 22, c: 40, f: 7 }
-            };
-          });
-        } else {
-          daysOfWeek.forEach(d => {
-            newPlan[d] = {
-              Breakfast: { name: "3 Whole Eggs Scramble + 2 Toasts + Banana", cal: 480, p: 28, c: 45, f: 20 },
-              Lunch: { name: "2 Rotis + 200g Tariwali Chicken Curry + Yellow Dal + Rice", cal: 690, p: 58, c: 68, f: 20 },
-              Dinner: { name: "Grilled Herb Chicken Breast with Steamed Veggies & 1 Phulka", cal: 540, p: 52, c: 32, f: 18 },
-              Snack: { name: "Sattu Shake with Milk & Almonds", cal: 280, p: 20, c: 34, f: 6 }
-            };
-          });
-        }
+      if (planType === 'pure-veg') diet = 'pure-veg';
+      else if (planType === 'non-veg') diet = 'non-veg';
+      else if (planType === 'eggetarian') diet = 'eggetarian';
+      else if (planType === 'vegan') diet = 'vegan';
+      else if (planType === 'fat-loss-veg') {
+        diet = 'pure-veg';
+        goalCalories = Math.max(1300, Math.round(targetDailyCalories * 0.85));
+      } else if (planType === 'muscle-gain') {
+        diet = isUserPureVeg ? 'pure-veg' : 'non-veg';
+        goalCalories = Math.round(targetDailyCalories * 1.15);
       }
+
+      const newPlan = generateSmartWeeklyPlan({
+        dietStyle: diet,
+        targetDailyCalories: goalCalories,
+        allergens: userProfile?.allergens || [],
+      });
 
       setWeeklyPlan(newPlan);
       setGenerating(false);
       setShowAutoPlanModal(false);
-      onShowToast(`Calibrated 7-Day Plan for ${planType.toUpperCase()}!`, "success");
-    }, 600);
+      onShowToast(`Generated 7-Day ${diet.toUpperCase()} Plan (~${goalCalories} kcal/day)!`, 'success');
+    }, 400);
   };
 
   const handleClearSlot = (day, meal) => {
@@ -287,6 +270,31 @@ export default function MealPlanner({
                             F: {meal.f}g
                           </span>
                         </div>
+
+                        {/* Ingredients & Recipe below the dish */}
+                        {(meal.ingredients?.length > 0 || meal.instructions?.length > 0) && (
+                          <details className="mt-2 rounded-xl bg-slate-50 border border-slate-200/70 p-3 text-xs text-slate-700">
+                            <summary className="cursor-pointer font-bold text-emerald-700 select-none">
+                              View Recipe &amp; Quantities ({meal.ingredients?.length || 0} items)
+                            </summary>
+                            {meal.ingredients?.length > 0 && (
+                              <ul className="mt-2 space-y-1 list-disc list-inside">
+                                {meal.ingredients.map((ing, idx) => (
+                                  <li key={idx}>
+                                    <span className="font-semibold">{ing.grams}g</span> {ing.name}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                            {meal.instructions?.length > 0 && (
+                              <ol className="mt-2.5 space-y-1 list-decimal list-inside text-slate-600 border-t border-slate-200/70 pt-2">
+                                {meal.instructions.map((step, idx) => (
+                                  <li key={idx}>{step}</li>
+                                ))}
+                              </ol>
+                            )}
+                          </details>
+                        )}
                       </div>
                     ) : (
                       <div className="py-8 text-center space-y-2">
