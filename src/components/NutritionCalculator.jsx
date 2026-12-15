@@ -8,7 +8,13 @@ export default function NutritionCalculator({ userProfile, setUserProfile, targe
   const [age, setAge] = useState(() => userProfile?.age || 24);
   const [weightKg, setWeightKg] = useState(() => userProfile?.weightKg || 70);
   const [heightCm, setHeightCm] = useState(() => userProfile?.heightCm || 175);
-  const [activity, setActivity] = useState(() => userProfile?.activity || 1.55); // Moderate
+  const [activity, setActivity] = useState(() => {
+    const raw = Number(userProfile?.activity || 1.55);
+    const options = [1.2, 1.375, 1.55, 1.725, 1.9];
+    return options.reduce((prev, curr) =>
+      Math.abs(curr - raw) < Math.abs(prev - raw) ? curr : prev
+    );
+  });
   const [goal, setGoal] = useState(() => userProfile?.goal || "maintenance"); // "fat-loss", "maintenance", "muscle-gain"
 
   // Imperial state

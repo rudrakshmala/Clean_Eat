@@ -18,12 +18,21 @@ function shuffle(arr) {
   return copy;
 }
 
+function cleanMealName(name) {
+  return String(name || '')
+    .replace(/\s*\+\s*(Pea Protein|Egg White|Whey)\s*Boost/gi, '')
+    .trim();
+}
+
 function buildSteps(recipe, scaledIngredients) {
   const ingList = scaledIngredients.map((i) => `${i.grams}g ${i.name}`).join(', ');
-  if (recipe.cook_time_min === 0) {
+  const isShake = /shake|smoothie|lassi|chaas/i.test(recipe.name || '');
+  if (isShake || recipe.cook_time_min === 0) {
     return [
-      `Prep and measure: ${ingList}.`,
-      `Combine all ingredients in a bowl or blender and mix well.`,
+      `Measure: ${ingList}.`,
+      isShake
+        ? `Add all ingredients to a blender with cold water or ice and blend until smooth.`
+        : `Combine all ingredients in a bowl and toss well.`,
       `Serve fresh (${recipe.prep_time_min} min total).`,
     ];
   }
@@ -83,7 +92,7 @@ export function generateSmartWeeklyPlan({
       }));
 
       plan[day][mealType] = {
-        name: r.name,
+        name: cleanMealName(r.name),
         cuisine: r.cuisine,
         dietClass: r.diet_class,
         prepTime: `${r.prep_time_min}m`,
@@ -140,7 +149,7 @@ export function getSlotReplacement({
   }));
 
   return {
-    name: picked.name,
+    name: cleanMealName(picked.name),
     cuisine: picked.cuisine,
     dietClass: picked.diet_class,
     prepTime: `${picked.prep_time_min}m`,

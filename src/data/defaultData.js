@@ -133,6 +133,91 @@ export const INITIAL_RECIPES = [
       "Sprinkle garam masala and fresh coriander. Serve with 2 soft phulkas."
     ],
     chefTips: "Soya chunks have an astounding 52g of protein per 100g dry weight—the highest natural protein density in the vegetarian world!"
+  },
+  {
+    id: "rec-home-5",
+    title: "Tandoori Chicken Breast Tikka with Jeera Rice & Mint Raita",
+    description: "Lean, high-protein grilled chicken breast marinated in spiced curd, ginger-garlic, and lemon, served with steamed jeera rice.",
+    prepTime: "15 mins",
+    cookTime: "15 mins",
+    servings: 1,
+    difficulty: "Easy",
+    cuisine: "North Indian",
+    dietary: ["Non-Vegetarian", "High-Protein", "Gluten-Free"],
+    dietTags: ["non-veg", "dairy"],
+    allergens: ["dairy"],
+    calories: 490,
+    macros: { protein: 46, carbs: 44, fat: 12 },
+    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80",
+    ingredients: [
+      { name: "Chicken Breast (Boneless)", amount: "180g cubed", category: "Meat" },
+      { name: "Hung Curd / Greek Yogurt", amount: "2 tbsp", category: "Dairy" },
+      { name: "Cooked Basmati Rice", amount: "120g", category: "Pantry" },
+      { name: "Ginger-Garlic Paste & Lemon", amount: "1 tsp each", category: "Produce" },
+      { name: "Tandoori Masala & Turmeric", amount: "1 tsp", category: "Spices" }
+    ],
+    instructions: [
+      "Mix hung curd, ginger-garlic paste, lemon juice, tandoori masala, and salt. Coat chicken cubes and rest 10 mins.",
+      "Pan-sear or air-fry on medium-high heat for 10-12 mins until charred at the edges and cooked through.",
+      "Serve hot with steamed jeera rice and mint raita."
+    ],
+    chefTips: "Pound chicken breast slightly before marinating so it cooks evenly and stays juicy."
+  },
+  {
+    id: "rec-home-6",
+    title: "Masala Egg Bhurji (3 Eggs) with 2 Whole Wheat Rotis",
+    description: "Quick 10-minute high-protein Indian scrambled eggs cooked with onions, tomatoes, green chilies, and fresh coriander.",
+    prepTime: "5 mins",
+    cookTime: "8 mins",
+    servings: 1,
+    difficulty: "Easy",
+    cuisine: "Indian Home Food",
+    dietary: ["Eggetarian", "High-Protein"],
+    dietTags: ["eggetarian"],
+    allergens: ["eggs", "gluten"],
+    calories: 410,
+    macros: { protein: 24, carbs: 38, fat: 17 },
+    image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+    ingredients: [
+      { name: "Whole Eggs", amount: "3 large", category: "Eggs" },
+      { name: "Whole Wheat Rotis", amount: "2 medium", category: "Pantry" },
+      { name: "Onion & Tomato", amount: "1 small each, chopped", category: "Produce" },
+      { name: "Oil", amount: "1 tsp", category: "Pantry" }
+    ],
+    instructions: [
+      "Heat 1 tsp oil in a pan, sauté chopped onions and green chilies for 2-3 mins.",
+      "Add chopped tomatoes, turmeric, and salt; cook 2 mins until soft.",
+      "Pour in beaten eggs and scramble gently on medium-low heat until just set. Serve with 2 warm rotis."
+    ],
+    chefTips: "Add 2 extra egg whites if you want to boost protein above 30g without adding fat."
+  },
+  {
+    id: "rec-home-7",
+    title: "High-Protein Crispy Tofu & Spinach Stir-Fry with Quinoa",
+    description: "100% plant-based protein bowl with pan-seared firm tofu, garlic spinach, and fluffy quinoa.",
+    prepTime: "10 mins",
+    cookTime: "12 mins",
+    servings: 1,
+    difficulty: "Easy",
+    cuisine: "Asian Fusion",
+    dietary: ["Vegan", "High-Protein", "Gluten-Free"],
+    dietTags: ["vegan"],
+    allergens: ["soy"],
+    calories: 430,
+    macros: { protein: 28, carbs: 46, fat: 14 },
+    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
+    ingredients: [
+      { name: "Firm Tofu", amount: "160g cubed", category: "Plant Protein" },
+      { name: "Fresh Spinach", amount: "100g", category: "Produce" },
+      { name: "Cooked Quinoa", amount: "120g", category: "Pantry" },
+      { name: "Garlic & Soy Sauce", amount: "2 cloves & 1 tbsp", category: "Pantry" }
+    ],
+    instructions: [
+      "Pan-sear tofu cubes in 1 tsp sesame/olive oil until golden on all sides.",
+      "Toss in minced garlic and spinach; stir-fry 2 mins until wilted, then splash with soy sauce.",
+      "Serve over warm quinoa."
+    ],
+    chefTips: "Press tofu for 5 minutes with a paper towel before searing for crispier edges."
   }
 ];
 

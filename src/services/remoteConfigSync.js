@@ -29,6 +29,9 @@ export async function syncRemoteConfigInBackground(
   if (!url || !url.startsWith('https://')) {
     return getCachedRemoteConfig();
   }
+  if (typeof window !== 'undefined' && window.location?.hostname === 'localhost') {
+    return getCachedRemoteConfig();
+  }
 
   try {
     const res = await fetch(url, { cache: 'no-store' });
