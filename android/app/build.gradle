@@ -7,14 +7,20 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+def envVersionCode = System.getenv("VERSION_CODE") ?: project.findProperty("VERSION_CODE")?.toString()
+def parsedVersionCode = (envVersionCode != null && envVersionCode.trim().isInteger()) ? envVersionCode.trim().toInteger() : 1
+
+def envVersionName = System.getenv("VERSION_NAME") ?: project.findProperty("VERSION_NAME")?.toString()
+def parsedVersionName = (envVersionName != null && !envVersionName.trim().isEmpty()) ? envVersionName.trim() : "1.0.0"
+
 android {
     namespace = "com.cleaneat.nutrigenie"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "com.cleaneat.nutrigenie"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode (System.getenv("VERSION_CODE") ?: project.findProperty("VERSION_CODE") ?: "1").toInteger()
-        versionName System.getenv("VERSION_NAME") ?: project.findProperty("VERSION_NAME") ?: "1.0.0"
+        versionCode parsedVersionCode
+        versionName parsedVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -24,12 +30,16 @@ android {
     }
     signingConfigs {
         release {
-            def ksFile = System.getenv("KEYSTORE_FILE") ?: project.findProperty("KEYSTORE_FILE")
-            if (ksFile) {
+            def ksFile = System.getenv("KEYSTORE_FILE") ?: project.findProperty("KEYSTORE_FILE")?.toString()
+            def ksPass = System.getenv("KEYSTORE_PASSWORD") ?: project.findProperty("KEYSTORE_PASSWORD")?.toString()
+            def kAlias = System.getenv("KEY_ALIAS") ?: project.findProperty("KEY_ALIAS")?.toString()
+            def kPass = System.getenv("KEY_PASSWORD") ?: project.findProperty("KEY_PASSWORD")?.toString()
+
+            if (ksFile && ksPass && kAlias && kPass) {
                 storeFile file(ksFile)
-                storePassword System.getenv("KEYSTORE_PASSWORD") ?: project.findProperty("KEYSTORE_PASSWORD")
-                keyAlias System.getenv("KEY_ALIAS") ?: project.findProperty("KEY_ALIAS")
-                keyPassword System.getenv("KEY_PASSWORD") ?: project.findProperty("KEY_PASSWORD")
+                storePassword ksPass
+                keyAlias kAlias
+                keyPassword kPass
             }
         }
     }
@@ -38,9 +48,7 @@ android {
             debuggable false
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            if (System.getenv("KEYSTORE_FILE") ?: project.findProperty("KEYSTORE_FILE")) {
-                signingConfig signingConfigs.release
-            }
+            signingConfig signingConfigs.release
         }
     }
 }
