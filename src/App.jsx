@@ -9,6 +9,8 @@ import SavedRecipesModal from './components/SavedRecipesModal';
 import SettingsModal from './components/SettingsModal';
 import UserProfileWizard from './components/UserProfileWizard';
 import ErrorBoundary from './components/ErrorBoundary';
+import ApkUpdateDialog from './components/ApkUpdateDialog';
+import { syncRemoteConfigInBackground } from './services/remoteConfigSync';
 import { safeGetStorage, safeSetStorage } from './domain/storage';
 import { DIET_LABELS } from './domain/diet';
 import { INITIAL_RECIPES, DEFAULT_WEEKLY_PLAN_PURE_VEG } from './data/defaultData';
@@ -16,6 +18,10 @@ import { ChefHat, CheckCircle2, AlertTriangle, Info, Calendar, Sparkles, UserChe
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('planner');
+
+  useEffect(() => {
+    syncRemoteConfigInBackground();
+  }, []);
 
   // User Profile State (Persistent, requires onboarding for new users)
   const [userProfile, setUserProfile] = useState(() =>
@@ -188,6 +194,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
+      <ApkUpdateDialog />
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
       {/* Toast Notification Layer */}
       <div className="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none">

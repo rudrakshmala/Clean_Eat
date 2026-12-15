@@ -17,3 +17,11 @@ Personalized Indian diet and meal planner for gym members and sports users.
 - `npm run dev` — Start local dev server
 - `npm test` — Run Vitest suite
 - `npm run build` — Build production bundle to `dist/`
+
+
+## Over-the-Air (OTA) vs. Full APK Updates
+
+- **Works Over-the-Air (OTA via Capgo)**:
+  - React components, pages, styles (CSS/Tailwind), business logic, and static web assets inside `src/` and `public/`.
+- **Requires a New Signed APK**:
+  - Adding or updating Capacitor native plugins, changing `AndroidManifest.xml` permissions, updating the app icon or splash screen, or modifying `android/` Gradle/Java/Kotlin code or `capacitor.config.json`.

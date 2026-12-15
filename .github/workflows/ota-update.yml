@@ -1,0 +1,55 @@
+name: OTA Web Bundle Update (Self-Hosted)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Target OTA channel (production or beta)'
+        required: true
+        default: 'beta'
+        type: choice
+        options:
+          - beta
+          - production
+
+jobs:
+  ota:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: Package OTA Bundle & Manifest
+        run: |
+          CHANNEL="${{ github.event.inputs.channel || 'production' }}"
+          VERSION="1.0.${{ github.run_number }}"
+          mkdir -p ota-dist/ota
+          (cd dist && zip -r "../ota-dist/ota/bundle-${CHANNEL}-${VERSION}.zip" .)
+          SHA256=$(sha256sum "ota-dist/ota/bundle-${CHANNEL}-${VERSION}.zip" | awk '{print $1}')
+          cat <<EOF > "ota-dist/ota/${CHANNEL}.json"
+          {
+            "version": "${VERSION}",
+            "url": "https://rudrakshmala.github.io/Clean_Eat/ota/bundle-${CHANNEL}-${VERSION}.zip",
+            "sha256": "${SHA256}"
+          }
+          EOF
+
+      - name: Push to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./ota-dist
+          keep_files: true

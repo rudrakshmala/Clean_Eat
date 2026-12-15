@@ -5,5 +5,11 @@
   "bundledWebRuntime": false,
   "android": {
     "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": true,
+      "updateUrl": "https://rudrakshmala.github.io/Clean_Eat/ota/production.json"
+    }
   }
 }
