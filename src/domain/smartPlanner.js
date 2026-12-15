@@ -100,3 +100,56 @@ export function generateSmartWeeklyPlan({
 
   return plan;
 }
+
+export function getSlotReplacement({
+  mealType,
+  dietStyle = 'pure-veg',
+  targetCal = 450,
+  minProtein = 15,
+  currentName = '',
+  allergens = [],
+} = {}) {
+  const allowedDiets = DIET_MAP[dietStyle] || DIET_MAP['pure-veg'];
+  const slotKey = String(mealType || 'lunch').toLowerCase();
+
+  const pool = plannerRecipes.filter((r) => {
+    if (r.meal_type !== slotKey) return false;
+    if (!allowedDiets.includes(r.diet_class)) return false;
+    if (allergens.includes('gluten') && !r.is_gluten_free) return false;
+    if (allergens.includes('nuts') && !r.is_nut_free) return false;
+    if (r.name === currentName) return false;
+    return true;
+  });
+
+  if (pool.length === 0) return null;
+
+  // Prefer dishes that naturally have solid protein/calories for this slot
+  const candidates = shuffle(pool);
+  const picked = candidates[0];
+
+  const baseCal = picked.kcal || 300;
+  const baseProtein = picked.protein || 10;
+  const calScale = targetCal / baseCal;
+  const proteinScale = minProtein > 0 ? minProtein / baseProtein : 1;
+  const scale = Math.min(2.0, Math.max(0.7, Math.max(calScale, proteinScale)));
+
+  const scaledIngredients = (picked.ingredients || []).map((ing) => ({
+    name: ing.name,
+    grams: Math.max(5, Math.round((ing.grams * scale) / 5) * 5),
+    state: ing.state || 'raw',
+  }));
+
+  return {
+    name: picked.name,
+    cuisine: picked.cuisine,
+    dietClass: picked.diet_class,
+    prepTime: `${picked.prep_time_min}m`,
+    cookTime: `${picked.cook_time_min}m`,
+    cal: Math.round(picked.kcal * scale),
+    p: Math.round(picked.protein * scale),
+    c: Math.round(picked.carbs * scale),
+    f: Math.round(picked.fat * scale),
+    ingredients: scaledIngredients,
+    instructions: buildSteps(picked, scaledIngredients),
+  };
+}

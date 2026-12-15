@@ -268,6 +268,8 @@ export default function App() {
 
         {activeTab === 'calculator' && (
           <NutritionCalculator
+            userProfile={userProfile}
+            setUserProfile={setUserProfile}
             targetDailyCalories={targetDailyCalories}
             setTargetDailyCalories={setTargetDailyCalories}
             onShowToast={showToast}

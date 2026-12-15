@@ -4,7 +4,8 @@ import {
   ChevronRight, Award, Flame, Printer, Dumbbell, HeartPulse, Leaf, Utensils, User, Edit3
 } from 'lucide-react';
 import { DEFAULT_WEEKLY_PLAN_PURE_VEG, DEFAULT_WEEKLY_PLAN_NON_VEG } from '../data/defaultData';
-import { generateSmartWeeklyPlan } from '../domain/smartPlanner';
+import { generateSmartWeeklyPlan, getSlotReplacement } from '../domain/smartPlanner';
+import ProgressCalendar from './ProgressCalendar';
 
 export default function MealPlanner({ 
   weeklyPlan, 
@@ -75,37 +76,36 @@ export default function MealPlanner({
     }));
   };
 
-  // Strictly respect Vegetarian vs Non-Veg when shuffling
+  // Slot-matched replacement: keeps the same meal_type and matches/exceeds nutrients
   const handleShuffleMeal = (day, meal) => {
-    const vegMealIdeas = [
-      { name: "Homestyle Moong Dal Tadka + 2 Phulkas + Cucumber Salad", cal: 410, p: 19, c: 62, f: 9 },
-      { name: "High-Protein Paneer Bhurji with 2 Warm Phulkas", cal: 420, p: 26, c: 36, f: 18 },
-      { name: "Vegetable Poha with Roasted Peanuts & Squeezed Lemon", cal: 310, p: 9, c: 52, f: 8 },
-      { name: "Protein Besan Chilla with Mint Chutney & Grated Paneer", cal: 340, p: 22, c: 32, f: 12 },
-      { name: "Soya Chunks Matar Curry with 2 Soft Whole Wheat Rotis", cal: 410, p: 34, c: 46, f: 10 },
-      { name: "Moong Dal & Vegetable Khichdi with 1 Bowl Dahi (Curd)", cal: 380, p: 17, c: 60, f: 7 },
-      { name: "Rajma (Kidney Beans) with Steamed Brown Rice & Sliced Onions", cal: 440, p: 18, c: 70, f: 8 },
-      { name: "Palak Paneer (Light Homestyle) with 2 Soft Phulkas", cal: 410, p: 24, c: 38, f: 16 }
-    ];
+    const currentMeal = weeklyPlan[day]?.[meal];
+    const defaultSlotCal =
+      meal === 'Snack'
+        ? Math.round(targetDailyCalories * 0.15)
+        : Math.round(targetDailyCalories * 0.28);
 
-    const nonVegMealIdeas = [
-      { name: "Homestyle Tariwali Chicken Curry with 2 Soft Phulkas", cal: 440, p: 42, c: 34, f: 14 },
-      { name: "Masala Egg Bhurji (2 Eggs) with 2 Whole Wheat Rotis", cal: 360, p: 22, c: 34, f: 15 },
-      { name: "Boiled Egg White Chaat + Yellow Dal with 1 Phulka", cal: 390, p: 28, c: 44, f: 8 },
-      { name: "Homestyle Chicken Biryani with Mint Raita & Sliced Cucumber", cal: 520, p: 38, c: 62, f: 14 }
-    ];
+    const picked = getSlotReplacement({
+      mealType: meal,
+      dietStyle: userProfile?.dietStyle || 'pure-veg',
+      targetCal: currentMeal?.cal || defaultSlotCal,
+      minProtein: currentMeal?.p || 12,
+      currentName: currentMeal?.name || '',
+      allergens: userProfile?.allergens || [],
+    });
 
-    const pool = isUserPureVeg ? vegMealIdeas : [...vegMealIdeas, ...nonVegMealIdeas];
-    const picked = pool[Math.floor(Math.random() * pool.length)];
+    if (!picked) {
+      onShowToast(`No other ${meal} options found for your diet filter.`, 'error');
+      return;
+    }
 
-    setWeeklyPlan(prev => ({
+    setWeeklyPlan((prev) => ({
       ...prev,
       [day]: {
         ...prev[day],
-        [meal]: picked
-      }
+        [meal]: picked,
+      },
     }));
-    onShowToast(`Swapped ${meal} with ${picked.name}!`, "success");
+    onShowToast(`Swapped ${meal} with ${picked.name} (${picked.cal} kcal, ${picked.p}g protein)`, 'success');
   };
 
   return (
@@ -486,6 +486,8 @@ export default function MealPlanner({
           </div>
         </div>
       )}
+
+      <ProgressCalendar />
     </div>
   );
 }

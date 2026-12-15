@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import { Calculator, Flame, Activity, Dumbbell, ArrowRight, CheckCircle2, RefreshCw, AlertTriangle } from 'lucide-react';
 import { calculateNutritionPlan } from '../domain/nutrition';
 
-export default function NutritionCalculator({ targetDailyCalories, setTargetDailyCalories, onShowToast }) {
+export default function NutritionCalculator({ userProfile, setUserProfile, targetDailyCalories, setTargetDailyCalories, onShowToast }) {
   const [unit, setUnit] = useState("metric"); // "metric" or "imperial"
-  const [gender, setGender] = useState("male");
-  const [age, setAge] = useState(24);
-  const [weightKg, setWeightKg] = useState(70);
-  const [heightCm, setHeightCm] = useState(175);
-  const [activity, setActivity] = useState(1.55); // Moderate
-  const [goal, setGoal] = useState("maintenance"); // "fat-loss", "maintenance", "muscle-gain"
+  const [gender, setGender] = useState(() => userProfile?.gender || "male");
+  const [age, setAge] = useState(() => userProfile?.age || 24);
+  const [weightKg, setWeightKg] = useState(() => userProfile?.weightKg || 70);
+  const [heightCm, setHeightCm] = useState(() => userProfile?.heightCm || 175);
+  const [activity, setActivity] = useState(() => userProfile?.activity || 1.55); // Moderate
+  const [goal, setGoal] = useState(() => userProfile?.goal || "maintenance"); // "fat-loss", "maintenance", "muscle-gain"
 
   // Imperial state
   const [weightLbs, setWeightLbs] = useState(154);
@@ -38,6 +38,17 @@ export default function NutritionCalculator({ targetDailyCalories, setTargetDail
       return;
     }
     setTargetDailyCalories(results.targetCals);
+    if (setUserProfile) {
+      setUserProfile((prev) => ({
+        ...(prev || {}),
+        gender,
+        age: Number(age),
+        weightKg: Math.round(effectiveWeight),
+        heightCm: Math.round(effectiveHeight),
+        activity: Number(activity),
+        goal,
+      }));
+    }
     onShowToast(`Updated 7-Day Meal Planner target to ${results.targetCals} kcal!`, "success");
   };
 
