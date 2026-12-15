@@ -4,3 +4,9 @@ dist/
 .env.local
 .DS_Store
 *.log
+*.jks
+*.keystore
+keystore.properties
+local.properties
+*.apk
+*.aab
